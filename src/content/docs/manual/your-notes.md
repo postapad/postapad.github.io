@@ -12,6 +12,10 @@ Postapad keeps your text exactly as you wrote it. It never reformats a file. The
 - **Desktop app.** Your notes are ordinary `.md` files in a folder you choose, called your vault. Other programs and sync tools can work with that folder.
 - **Web app.** Your notes are stored in the browser, on this device. Browsers can clear a site's storage. Safari does this for sites you have not used in a while. So export now and then, or use the desktop app.
 
+:::caution[Back up browser notes]
+A browser can clear its storage without asking. Export a `.zip` now and then, or use the desktop app.
+:::
+
 ## Export
 
 - **File > Export note (.md)** saves the open note as a `.md` file, with its text exactly as stored.

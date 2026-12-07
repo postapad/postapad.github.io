@@ -5,7 +5,7 @@ description: Postapad의 단축키를 Windows, Linux, Mac 키와 함께 정리�
 
 Postapad는 Windows와 Linux에서 **Ctrl**을 씁니다. Mac에서는 그 자리에 **Cmd**(Option 옆의 키)를 쓰세요. 표에 둘 다 나와 있습니다.
 
-입력 중이 아닐 때 **?**를 누르거나 **Ctrl+/**(Mac은 **Cmd+/**)를 누르면 앱 안에서 전체 목록을 볼 수 있습니다.
+입력 중이 아닐 때 <strong>?</strong>를 누르거나 **Ctrl+/**(Mac은 **Cmd+/**)를 누르면 앱 안에서 전체 목록을 볼 수 있습니다.
 
 ## 파일과 노트
 
@@ -24,7 +24,7 @@ Postapad는 Windows와 Linux에서 **Ctrl**을 씁니다. Mac에서는 그 자�
 | 동작 | Win / Linux | Mac |
 | --- | --- | --- |
 | 실행 취소 | <kbd>Ctrl+Z</kbd> | <kbd>Cmd+Z</kbd> |
-| 다시 실행 | <kbd>Ctrl+Shift+Z</kbd> (Windows는 <kbd>Ctrl+Y도</kbd> 가능) | <kbd>Cmd+Shift+Z</kbd> |
+| 다시 실행 | <kbd>Ctrl+Shift+Z</kbd> (Windows는 <kbd>Ctrl+Y</kbd>도 가능) | <kbd>Cmd+Shift+Z</kbd> |
 | 굵게 | <kbd>Ctrl+B</kbd> | <kbd>Cmd+B</kbd> |
 | 기울임 | <kbd>Ctrl+I</kbd> | <kbd>Cmd+I</kbd> |
 | 코드 | <kbd>Ctrl+E</kbd> | <kbd>Cmd+E</kbd> |
