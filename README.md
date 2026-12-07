@@ -10,7 +10,9 @@ English lives at `/`, Korean at `/ko/`.
     npm run dev       # local dev server
     npm run build     # static build into dist/
     npm run preview   # serve the build
-    npm run check     # build + link check + external-request check + privacy check
+    npm run check     # build + link check + Korean parity, external-request, privacy and commit-message checks
+    npm run check:requests  # opens every page in a browser (needs playwright-core, CI installs it)
+    git config core.hooksPath scripts/hooks   # optional: checks commit messages as you commit
 
 Requires Node (see `.nvmrc`). Pages must not load anything from other hosts;
 `npm run check` enforces this.

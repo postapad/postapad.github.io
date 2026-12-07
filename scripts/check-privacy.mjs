@@ -2,8 +2,9 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { findPlanningIds, OTHER_RULES } from './lib/planning-ids.mjs';
 
-const SELF = 'scripts/check-privacy.mjs';
+const SELF = new Set(['scripts/check-privacy.mjs', 'scripts/check-commit-messages.mjs', 'scripts/lib/planning-ids.mjs']);
 const files = new Set();
 try {
   const out = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { encoding: 'utf8' });
@@ -28,19 +29,15 @@ if (existsSync('dist')) {
 }
 
 const TEXT = /\.(md|mdx|html|css|js|mjs|ts|json|yml|yaml|txt|xml|svg|astro|webmanifest|gitignore|gitattributes|nvmrc)$|(^|\/)(LICENSE|\.[a-z]+)$/i;
-const rules = [
-  [/internal-docs/i, 'internal-docs'],
-  [/brainstorms/i, 'brainstorms'],
-  [/\b(T\d+-[A-Z]?\d+|D-\d{3}|Q-\d{3}|I-\d{1,2}|AC-[\dA-Z]+(\.\d+)?)\b/, 'planning id'],
-];
 const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 
 const bad = [];
 for (const f of files) {
-  if (f === SELF || f === 'package-lock.json' || f.startsWith('node_modules/')) continue;
+  if (SELF.has(f) || f === 'package-lock.json' || f.startsWith('node_modules/')) continue;
   if (!TEXT.test(f) || !existsSync(f)) continue;
   const s = readFileSync(f, 'utf8');
-  for (const [re, name] of rules) { const m = s.match(re); if (m) bad.push(`${f}: ${name} (${m[0]})`); }
+  for (const id of new Set(findPlanningIds(s))) bad.push(`${f}: planning id (${id})`);
+  for (const [re, name] of OTHER_RULES) { const m = s.match(re); if (m) bad.push(`${f}: ${name} (${m[0].trim()})`); }
   const vendor = /^dist\/.*\.(js|css|wasm)$/.test(f); // bundled third-party code: license headers hold author emails
   for (const m of vendor ? [] : s.matchAll(email)) {
     if (/noreply/i.test(m[0])) continue;

@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "npm run build && node scripts/check-external.mjs && node scripts/check-privacy.mjs"
+    "check": "npm run build && node scripts/check-ko-parity.mjs && node scripts/check-external.mjs && node scripts/check-privacy.mjs && node scripts/check-commit-messages.mjs",
+    "check:requests": "node scripts/check-requests.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
