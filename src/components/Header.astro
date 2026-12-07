@@ -131,6 +131,42 @@ const is404 = Astro.locals.starlightRoute.id === '404' || Astro.locals.starlight
       align-items: center;
       gap: 0.25rem;
     }
+    /* The title never shrinks; the language select is icon-only on phones. */
+    :global(.title-wrapper) {
+      flex: 0 0 auto;
+      min-width: max-content;
+      overflow: visible;
+    }
+    :global(.header .site-title) {
+      flex: 0 0 auto;
+      min-width: max-content;
+      white-space: nowrap;
+    }
+    .phone-group {
+      flex: 0 0 auto;
+      gap: 0;
+    }
+    .phone-group :global(label) {
+      width: 2.5rem;
+      height: 2.5rem;
+      justify-content: center;
+    }
+    .phone-group :global(select) {
+      width: 2.5rem;
+      height: 2.5rem;
+      margin: 0;
+      padding: 0;
+      color: transparent;
+      font-size: 1rem;
+    }
+    .phone-group :global(label .caret) {
+      display: none;
+    }
+    .phone-group :global(label .label-icon) {
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+      font-size: 1.25rem;
+    }
     .phone-group :global(a.sl-flex) {
       width: 2.5rem;
       height: 2.5rem;

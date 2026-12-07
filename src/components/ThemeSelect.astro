@@ -60,6 +60,8 @@ const locale: Locale = Astro.currentLocale === 'ko' ? 'ko' : 'en';
       b.title = label;
     });
   };
+  // Labels stay right when the theme changes from anywhere (the full-screen demo bar has its own toggle).
+  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   class PpThemeToggle extends HTMLElement {
     connectedCallback() {
       this.querySelector('button')?.addEventListener('click', () => {

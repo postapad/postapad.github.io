@@ -2,6 +2,7 @@
 // An interactive figure: shows a screenshot (or a text box) first, and loads
 // the real app, built as a demo and served from /demo/, only after a click.
 import Shot from './Shot.astro';
+import ThemeSelect from './ThemeSelect.astro';
 import { t, type Locale } from '../i18n/strings';
 
 const SCENES = ['empty', 'editor', 'palette', 'panels', 'board', 'dates', 'labels', 'search', 'settings', 'dashboard'];
@@ -30,7 +31,10 @@ const ratio = meta ? `${meta.width} / ${meta.height}` : '16 / 10';
   <div class="demo-stage" role="group" aria-label={alt}>
     <div class="demo-bar" hidden>
       <span class="demo-bar-title">{alt}</span>
-      <button type="button" class="demo-btn demo-close-full">{t(locale, 'demoClose')}</button>
+      <span class="demo-bar-actions">
+        <ThemeSelect />
+        <button type="button" class="demo-btn demo-close-full">{t(locale, 'demoClose')}</button>
+      </span>
     </div>
     <div class="demo-view">
       <div class="demo-poster">
@@ -120,6 +124,7 @@ const ratio = meta ? `${meta.width} / ${meta.height}` : '16 / 10';
     padding: 0.4rem 0.75rem; padding-top: max(0.4rem, env(safe-area-inset-top));
     border-bottom: 1px solid var(--sl-color-gray-5); background: var(--sl-color-gray-6);
   }
+  .demo-bar-actions { display: inline-flex; align-items: center; gap: 0.5rem; flex: none; }
   .demo-bar-title { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .demo-stage.is-expanded .demo-view { flex: 1; aspect-ratio: auto; min-height: 0; }
   .demo-stage.is-expanded .demo-frame iframe { border: 0; border-radius: 0; }

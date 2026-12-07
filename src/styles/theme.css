@@ -275,6 +275,11 @@ kbd + kbd {
     padding-inline: 0.3em;
   }
 }
+/* File names break only at hyphens and before the extension (Downloads.astro adds <wbr>), never mid-word. */
+.downloads :is(th, td):nth-child(2) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
 /* Download table: sizes never wrap, the row for your system stands out. */
 .downloads td:last-child,
 .downloads th:last-child {
@@ -377,4 +382,26 @@ mark,
 }
 dialog[aria-label] {
   border-radius: var(--pp-radius-media);
+}
+
+/* Search: one focus ring (the border), not a border plus an outline; dark result cards sit above the dialog. */
+#starlight__search .pagefind-ui__search-input:focus-visible,
+#starlight__search .pagefind-ui__search-input:focus {
+  outline: none;
+  --pagefind-ui-border: var(--sl-color-gray-3);
+  box-shadow: 0 0 0 1px var(--sl-color-gray-3);
+}
+:root[data-theme='light'] #starlight__search .pagefind-ui__search-input:focus {
+  --pagefind-ui-border: #171717;
+  box-shadow: none;
+}
+:root:not([data-theme='light']) #starlight__search :is(.pagefind-ui__result-title:not(.pagefind-ui__result-nested *), .pagefind-ui__result-nested) {
+  background-color: #1f1f1f;
+}
+:root:not([data-theme='light']) #starlight__search :is(.pagefind-ui__result-title:not(.pagefind-ui__result-nested *), .pagefind-ui__result-nested):focus-within {
+  background-color: var(--sl-color-accent-low);
+}
+/* Search box: same left edge on every page (header content box), 12px offset fix. */
+site-search {
+  margin-inline: 0;
 }
