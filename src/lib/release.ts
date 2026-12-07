@@ -13,7 +13,7 @@ export const PLATFORMS = [
   { id: 'mac-x64', label: 'macOS, Intel', re: /^Postapad-\d+\.\d+\.\d+-mac-x64\.dmg$/ },
   { id: 'linux-deb', label: 'Linux, Debian/Ubuntu (.deb)', re: /^Postapad-\d+\.\d+\.\d+-linux-amd64\.deb$/ },
   { id: 'linux-rpm', label: 'Linux, Fedora/RHEL (.rpm)', re: /^Postapad-\d+\.\d+\.\d+-linux-x86_64\.rpm$/ },
-  { id: 'linux-appimage', label: 'Linux, other (AppImage)', re: /^Postapad-\d+\.\d+\.\d+-linux-x86_64\.AppImage$/ },
+  { id: 'linux-appimage', label: 'Linux (AppImage)', re: /^Postapad-\d+\.\d+\.\d+-linux-x86_64\.AppImage$/ },
 ] as const;
 const CHECKSUMS_RE = /^SHA256SUMS\.txt$/;
 

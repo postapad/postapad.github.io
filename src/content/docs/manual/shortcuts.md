@@ -9,64 +9,64 @@ Press **?** (when you are not typing) or **Ctrl+/** (**Cmd+/** on a Mac) to open
 
 ## Files and notes
 
-| Action | Windows / Linux | Mac |
+| Action | Win / Linux | Mac |
 | --- | --- | --- |
-| Save now | Ctrl+S | Cmd+S |
-| New note (desktop app or installed app) | Ctrl+N | Cmd+N |
-| New note (in a browser tab) | Alt+N | Ctrl+Option+N |
-| Move the selected note to the trash | Delete (in the note list) | Delete (in the note list) |
-| Print | Ctrl+P | Cmd+P |
+| Save now | <kbd>Ctrl+S</kbd> | <kbd>Cmd+S</kbd> |
+| New note (desktop app or installed app) | <kbd>Ctrl+N</kbd> | <kbd>Cmd+N</kbd> |
+| New note (in a browser tab) | <kbd>Alt+N</kbd> | <kbd>Ctrl+Option+N</kbd> |
+| Move the selected note to the trash | <kbd>Delete</kbd> (in the note list) | <kbd>Delete</kbd> (in the note list) |
+| Print | <kbd>Ctrl+P</kbd> | <kbd>Cmd+P</kbd> |
 
 A browser tab keeps Ctrl+N for a new window, so the app uses Alt+N there.
 
 ## Editing
 
-| Action | Windows / Linux | Mac |
+| Action | Win / Linux | Mac |
 | --- | --- | --- |
-| Undo | Ctrl+Z | Cmd+Z |
-| Redo | Ctrl+Shift+Z (Windows also Ctrl+Y) | Cmd+Shift+Z |
-| Bold | Ctrl+B | Cmd+B |
-| Italic | Ctrl+I | Cmd+I |
-| Code | Ctrl+E | Cmd+E |
-| Strikethrough | Ctrl+Shift+X | Cmd+Shift+X |
-| Quote | Ctrl+Shift+. | Cmd+Shift+. |
-| Tick or untick a checkbox on the line | Ctrl+Enter | Cmd+Enter |
-| Open a link (click) | Ctrl+click | Cmd+click |
+| Undo | <kbd>Ctrl+Z</kbd> | <kbd>Cmd+Z</kbd> |
+| Redo | <kbd>Ctrl+Shift+Z</kbd> (Windows also <kbd>Ctrl+Y</kbd>) | <kbd>Cmd+Shift+Z</kbd> |
+| Bold | <kbd>Ctrl+B</kbd> | <kbd>Cmd+B</kbd> |
+| Italic | <kbd>Ctrl+I</kbd> | <kbd>Cmd+I</kbd> |
+| Code | <kbd>Ctrl+E</kbd> | <kbd>Cmd+E</kbd> |
+| Strikethrough | <kbd>Ctrl+Shift+X</kbd> | <kbd>Cmd+Shift+X</kbd> |
+| Quote | <kbd>Ctrl+Shift+.</kbd> | <kbd>Cmd+Shift+.</kbd> |
+| Tick or untick a checkbox on the line | <kbd>Ctrl+Enter</kbd> | <kbd>Cmd+Enter</kbd> |
+| Open a link (click) | <kbd>Ctrl+click</kbd> | <kbd>Cmd+click</kbd> |
 
 ## Labels
 
-| Action | Windows / Linux | Mac |
+| Action | Win / Linux | Mac |
 | --- | --- | --- |
-| Use label 1 to 9 | Ctrl+Shift+1 to 9 | Cmd+Shift+1 to 9 |
-| Resolve or reopen the label at the cursor | Ctrl+Shift+Enter | Cmd+Shift+Enter |
+| Use label 1 to 9 | <kbd>Ctrl+Shift+1</kbd> to 9 | <kbd>Cmd+Shift+1</kbd> to 9 |
+| Resolve or reopen the label at the cursor | <kbd>Ctrl+Shift+Enter</kbd> | <kbd>Cmd+Shift+Enter</kbd> |
 
 ## Finding and moving around
 
-| Action | Windows / Linux | Mac |
+| Action | Win / Linux | Mac |
 | --- | --- | --- |
-| Command palette | Ctrl+K | Cmd+K |
-| Show or hide the sidebar | Ctrl+\ | Cmd+\ |
-| Keyboard shortcut list | ? or Ctrl+/ | ? or Cmd+/ |
-| Settings | Ctrl+, | Cmd+, |
+| Command palette | <kbd>Ctrl+K</kbd> | <kbd>Cmd+K</kbd> |
+| Show or hide the sidebar | <kbd>Ctrl+&#92;</kbd> | <kbd>Cmd+&#92;</kbd> |
+| Keyboard shortcut list | <kbd>?</kbd> or <kbd>Ctrl+/</kbd> | <kbd>?</kbd> or <kbd>Cmd+/</kbd> |
+| Settings | <kbd>Ctrl+,</kbd> | <kbd>Cmd+,</kbd> |
 
 ## Screen size
 
-| Action | Windows / Linux | Mac |
+| Action | Win / Linux | Mac |
 | --- | --- | --- |
-| Zoom in | Ctrl+= | Cmd+= |
-| Zoom out | Ctrl+- | Cmd+- |
-| Reset zoom | Ctrl+0 | Cmd+0 |
+| Zoom in | <kbd>Ctrl+=</kbd> | <kbd>Cmd+=</kbd> |
+| Zoom out | <kbd>Ctrl+-</kbd> | <kbd>Cmd+-</kbd> |
+| Reset zoom | <kbd>Ctrl+0</kbd> | <kbd>Cmd+0</kbd> |
 
 On the board, Ctrl+0 resets the board's zoom instead.
 
 ## Board
 
-| Action | Windows / Linux | Mac |
+| Action | Win / Linux | Mac |
 | --- | --- | --- |
-| Open the note in the editor | Ctrl+Enter | Cmd+Enter |
-| Group the selected notes | Ctrl+Alt+G | Cmd+Option+G |
-| Ungroup | Ctrl+Alt+Shift+G | Cmd+Option+Shift+G |
-| Back to the board | Ctrl+Alt+B | Cmd+Option+B |
+| Open the note in the editor | <kbd>Ctrl+Enter</kbd> | <kbd>Cmd+Enter</kbd> |
+| Group the selected notes | <kbd>Ctrl+Alt+G</kbd> | <kbd>Cmd+Option+G</kbd> |
+| Ungroup | <kbd>Ctrl+Alt+Shift+G</kbd> | <kbd>Cmd+Option+Shift+G</kbd> |
+| Back to the board | <kbd>Ctrl+Alt+B</kbd> | <kbd>Cmd+Option+B</kbd> |
 
 Move a sticker with the arrow keys (Shift for bigger steps). Alt+arrow keys resize it.
 
@@ -74,10 +74,10 @@ Move a sticker with the arrow keys (Shift for bigger steps). Alt+arrow keys resi
 
 These work only when AI is on and a suggestion is shown.
 
-| Action | Windows / Linux | Mac |
+| Action | Win / Linux | Mac |
 | --- | --- | --- |
-| Accept the suggestion | Alt+Enter | Option+Enter |
-| Leave the suggestion out | Esc | Esc |
+| Accept the suggestion | <kbd>Alt+Enter</kbd> | <kbd>Option+Enter</kbd> |
+| Leave the suggestion out | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 
 ## Shortcuts and typing
 

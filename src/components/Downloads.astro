@@ -1,4 +1,5 @@
 ---
+import { Aside } from '@astrojs/starlight/components';
 import { APP_URL } from '../site';
 import { t, type Locale } from '../i18n/strings';
 import { getLatestRelease, RELEASES_ALL_URL, RELEASES_LATEST_URL } from '../lib/release';
@@ -9,7 +10,7 @@ const ko = locale === 'ko';
 const manualDesktop = ko ? '/ko/manual/desktop/' : '/manual/desktop/';
 ---
 
-<div class="downloads">
+<div class="downloads" data-yours={t(locale, 'dlYours')}>
   <p>
     {t(locale, 'dlNoInstall')} <a href={APP_URL}>{t(locale, 'dlOpenWebApp')}</a>{ko ? '' : '.'}
   </p>
@@ -56,25 +57,51 @@ const manualDesktop = ko ? '/ko/manual/desktop/' : '/manual/desktop/';
     )
   }
 
-  <p>
+  <Aside type="caution">
     {t(locale, 'dlNotSigned')} <a href={manualDesktop}>{t(locale, 'dlDesktopLink')}</a>{ko ? '를 보세요.' : '.'}
-  </p>
+  </Aside>
 </div>
 
 <script is:inline>
   // Highlight the row for this computer. Works without it; no network.
   (function () {
     var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
-    var ids = /win/.test(p) ? ['windows'] : /mac/.test(p) ? ['mac-arm64', 'mac-x64'] : /linux/.test(p) ? ['linux-deb', 'linux-rpm', 'linux-appimage'] : [];
+    // Phones and tablets have no desktop installer: Android reports "Linux", iPadOS reports "Mac".
+    var mobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /mac/.test(p));
+    var ids = mobile ? [] : /win/.test(p) ? ['windows'] : /mac/.test(p) ? ['mac-arm64', 'mac-x64'] : /linux/.test(p) ? ['linux-deb', 'linux-rpm', 'linux-appimage'] : [];
     ids.forEach(function (id) {
       var r = document.querySelector('.downloads tr[data-platform="' + id + '"]');
       if (r) r.classList.add('is-yours');
     });
+    var first = document.querySelector('.downloads tr.is-yours td:first-child');
+    var box = document.querySelector('.downloads');
+    if (first && box) {
+      var tag = document.createElement('span');
+      tag.className = 'yours-tag';
+      tag.textContent = box.getAttribute('data-yours');
+      first.appendChild(document.createTextNode(' '));
+      first.appendChild(tag);
+    }
   })();
 </script>
 
 <style>
+  .downloads :global(td:last-child),
+  .downloads :global(th:last-child) {
+    white-space: nowrap;
+  }
   .downloads :global(tr.is-yours) {
     background: var(--sl-color-gray-6);
+    box-shadow: inset 3px 0 0 var(--sl-color-text);
+  }
+  .downloads :global(.yours-tag) {
+    display: inline-block;
+    margin-inline-start: 0.25rem;
+    padding: 0 0.4rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 999px;
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    white-space: nowrap;
   }
 </style>

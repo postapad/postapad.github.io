@@ -1,9 +1,9 @@
 ---
-title: A note app for your second brain
+title: Plain Markdown notes that stay on your device
 description: Write things down, link them together and find them again. Your notes stay on your device, as plain Markdown.
 template: splash
 hero:
-  tagline: Write things down, link them together and find them again. Your notes stay on your device, as plain Markdown.
+  tagline: Write things down, link them together and find them again. Free and open source, no account needed, and it works offline.
   image:
     alt: A project plan note in Postapad with a checklist, due dates and links to other notes.
     dark: ../../assets/shots/main-formatted-dark.webp
@@ -12,15 +12,16 @@ hero:
     - text: Open the web app
       link: https://postapad.isaack.dev
       icon: right-arrow
-    - text: Download
+    - text: Download the desktop app
       link: /download/
       variant: secondary
     - text: Read the manual
       link: /manual/
+      icon: right-arrow
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 import Demo from '../../components/Demo.astro';
 
 ## Two ways to use it
@@ -54,8 +55,8 @@ Postapad is free and open source. You don't need an account.
     - A sticky board where notes become stickers you can move and connect.
     - A dashboard with every note in one table, with bulk actions you can undo.
   </Card>
-  <Card title="And a little more" icon="star">
-    - Export a note as Beamer slides.
+  <Card title="Themes and extras" icon="star">
+    - Export a note as LaTeX (Beamer) slides.
     - Two looks, Cubical and Classic, in light or dark.
     - A cat, if you'd like some company. It's off unless you turn it on.
   </Card>
@@ -70,7 +71,10 @@ Postapad is free and open source. You don't need an account.
 - **Plain files.** Notes are Markdown. You can open them in any other editor and still read them years from now.
 - **No network by default.** No account, no analytics, and no fonts or scripts from other sites.
 - **Nothing is deleted behind your back.** Deleting moves a note to the trash. Resolving a label strikes it through instead of removing it.
-- **Back up your browser notes.** In the browser, notes live in that browser's storage on your device, and browsers can clear it. Export a `.zip` now and then, or use the desktop app, where your notes are files in a folder.
+
+<Aside type="caution" title="Back up your browser notes">
+  In the browser, notes live in that browser's storage on your device, and browsers can clear it. Export a `.zip` now and then, or use the desktop app, where your notes are files in a folder.
+</Aside>
 
 ## Optional, when you want it
 
@@ -81,9 +85,11 @@ Both are off until you turn them on.
 
 ## Early, and honest about it
 
-Postapad is still early and changes quickly. You can use it every day, but keep a backup of notes that matter. The desktop builds are not code-signed yet, so your system warns you the first time you open one. [Here is what to expect](/manual/desktop/).
+<Aside type="caution" title="Keep a backup">
+  Postapad is still early and changes quickly. You can use it every day, but keep a backup of notes that matter. The desktop builds are not code-signed yet, so your system warns you the first time you open one. [Here is what to expect](/manual/desktop/).
+</Aside>
 
-## Start here
+## Next steps
 
 - [Open the web app](https://postapad.isaack.dev)
 - [Download](/download/)
