@@ -1,6 +1,44 @@
 ---
 title: First steps
-description: First steps.
+description: Make your first note, find your way around, and learn the shortcuts that help most.
 ---
 
-This page is being written.
+import Shot from '../../../components/Shot.astro';
+
+<Shot name="empty" alt="Postapad before any note exists: a menu bar, an empty note list and an empty editor." />
+
+## Make a note
+
+Press **+** above the note list, choose **File > New note**, or press Ctrl+N. Postapad creates the note and puts the cursor in it. Start typing.
+
+## Saving is automatic
+
+You don't need to save. Postapad saves as you type, when you switch notes, and when you leave the page. If you want the reassurance, press Ctrl+S: it saves right now and shows a short **Saved** message.
+
+## The note list
+
+The sidebar lists your notes. Click one to open it.
+
+- **Search:** the box at the top (**Search notes**) finds words in titles and in the text, in Korean too. For more precise searches, open **Search operators** next to it.
+- **Sort by** last modified, date created, or title.
+- Pin a note to keep it at the top, or archive it to move it out of the way. Deleting a note moves it to the trash, where you can restore it.
+
+The sidebar can be resized by dragging its edge.
+
+<Shot name="main-formatted" alt="A note open in the editor, with the note list on the left." />
+
+## The menu bar
+
+Along the top are the menus: **File**, **Edit**, **View**, **Help** and a few more. Most things you can do are in them, and each item shows its shortcut next to it.
+
+## Shortcuts and the command palette
+
+- Press `?` to see the list of keyboard shortcuts. It is also under **Help > Keyboard shortcuts**.
+- Press Ctrl+K, or choose **View > Command palette**, then type a few letters of what you want and press Enter. It searches every command by name. The ones you use most come first.
+- Ctrl+= makes the interface larger, Ctrl+- smaller, and Ctrl+0 resets it.
+
+<Shot name="command-palette" alt="The command palette open over a note, with a list of matching commands." />
+
+Shortcuts pause while you are composing text with an input method such as Korean, so they never get in the way of typing.
+
+Next: [Writing and the three views](/manual/editor/).
