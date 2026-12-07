@@ -34,7 +34,7 @@ const manualDesktop = ko ? '/ko/manual/desktop/' : '/manual/desktop/';
               <tr data-platform={a.id}>
                 <td>{a.label}</td>
                 <td>
-                  <a href={a.url}>{a.name.split(/(?<=-)|(?=\.[A-Za-z]+$)/).map((part, i) => (<>{i > 0 && <wbr />}{part}</>))}</a>
+                  <a href={a.url}>{a.name.endsWith('.AppImage') ? (<>{a.name.slice(0, a.name.indexOf('-linux'))}<wbr />{a.name.slice(a.name.indexOf('-linux'))}</>) : a.name.split(/(?<=-)|(?=\.[A-Za-z]+$)/).map((part, i) => (<>{i > 0 && <wbr />}{part}</>))}</a>
                 </td>
                 <td>{a.sizeMB} MB</td>
               </tr>

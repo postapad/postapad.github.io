@@ -76,6 +76,12 @@
   line-height: 1.7;
 }
 
+/* Korean table cells: break between words, never inside one (R4-1). */
+:lang(ko) .sl-markdown-content :is(th, td) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 /* ---- Prose links: neutral colour, so underline them ---- */
 .sl-markdown-content a:not(.sl-link-button):not(.not-content *) {
   text-decoration: underline;
