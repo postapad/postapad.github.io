@@ -11,11 +11,16 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "npm run build && node scripts/check-ko-parity.mjs && node scripts/check-external.mjs && node scripts/check-privacy.mjs && node scripts/check-commit-messages.mjs",
-    "check:requests": "node scripts/check-requests.mjs"
+    "check:requests": "node scripts/check-requests.mjs",
+    "demo:build": "node scripts/build-demo.mjs",
+    "demo:bump": "node scripts/bump-demo.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
     "astro": "^7.4.14",
     "starlight-links-validator": "^0.27.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
   }
 }

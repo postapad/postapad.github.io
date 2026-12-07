@@ -38,7 +38,9 @@ for (const f of files) {
   const s = readFileSync(f, 'utf8');
   for (const id of new Set(findPlanningIds(s))) bad.push(`${f}: planning id (${id})`);
   for (const [re, name] of OTHER_RULES) { const m = s.match(re); if (m) bad.push(`${f}: ${name} (${m[0].trim()})`); }
-  const vendor = /^dist\/.*\.(js|css|wasm)$/.test(f); // bundled third-party code: license headers hold author emails
+  // Bundled third-party code and the demo's license notices hold the authors' public emails. Only e-mail addresses are
+  // exempt, and only in these built files; planning ids, secrets and local paths are still checked everywhere.
+  const vendor = /^dist\/.*\.(js|css|wasm)$/.test(f) || f === 'dist/demo/THIRD_PARTY_NOTICES.txt' || f === 'dist/demo/font-licenses.txt';
   for (const m of vendor ? [] : s.matchAll(email)) {
     if (/noreply/i.test(m[0])) continue;
     if (/\.(png|jpe?g|webp|avif|gif|svg|woff2?|css|js)$/i.test(m[0]) || /^[^@]+@\d/.test(m[0])) continue; // e.g. image@2x.png
