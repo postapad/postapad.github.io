@@ -19,6 +19,12 @@ export const strings = {
     dlFallbackLink: 'Releases page',
     dlNotSigned: 'Not signed yet: your system warns you the first time. See',
     dlDesktopLink: 'Install the desktop app',
+    demoTry: 'Try it',
+    demoLoading: 'Loading…',
+    demoExpand: 'Full screen',
+    demoClose: 'Close',
+    demoNote: 'Live demo — nothing you type is kept.',
+    demoOpenTab: 'Open the demo in this tab',
   },
   ko: {
     openApp: '웹 앱 열기',
@@ -36,6 +42,12 @@ export const strings = {
     dlFallbackLink: '릴리스 페이지',
     dlNotSigned: '아직 코드 서명이 없어서 처음 열 때 시스템 경고가 나옵니다. 자세한 방법은',
     dlDesktopLink: '데스크톱 앱 설치',
+    demoTry: '직접 해 보기',
+    demoLoading: '불러오는 중…',
+    demoExpand: '전체 화면',
+    demoClose: '닫기',
+    demoNote: '실제 앱 데모입니다. 입력한 내용은 저장되지 않습니다.',
+    demoOpenTab: '이 탭에서 데모 열기',
   },
 } satisfies Record<Locale, Record<string, string>>;
 

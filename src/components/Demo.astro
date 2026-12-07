@@ -1,0 +1,177 @@
+---
+// An interactive figure: shows a screenshot (or a text box) first, and loads
+// the real app, built as a demo and served from /demo/, only after a click.
+import Shot from './Shot.astro';
+import { t, type Locale } from '../i18n/strings';
+
+const SCENES = ['empty', 'editor', 'palette', 'panels', 'board', 'dates', 'labels', 'search', 'settings', 'dashboard'];
+
+interface Props {
+  scene: string;
+  alt: string;
+  poster?: string;
+  style?: 'cubical' | 'classic';
+}
+
+const { scene, alt, poster, style } = Astro.props;
+if (!SCENES.includes(scene)) throw new Error(`Demo: unknown scene "${scene}"`);
+const locale: Locale = Astro.currentLocale === 'ko' ? 'ko' : 'en';
+const query = new URLSearchParams({ scene, lang: locale });
+if (style) query.set('style', style);
+const params = query.toString();
+const label = `${t(locale, 'demoTry')}: ${alt}`;
+---
+
+<figure class="demo" data-params={params} data-title={alt} data-loading-text={t(locale, 'demoLoading')}>
+  <div class="demo-stage">
+    <div class="demo-poster">
+      {
+        poster ? (
+          <Shot name={poster} alt={alt} />
+        ) : (
+          <div class="demo-textposter"><span>{alt}</span></div>
+        )
+      }
+      <div class="demo-poster-action">
+        <button type="button" class="demo-try" aria-label={label}>{t(locale, 'demoTry')}</button>
+        <a class="demo-try demo-try-link" href={`/demo/?${params}`} aria-label={label}>{t(locale, 'demoTry')}</a>
+        <span class="demo-status" role="status" hidden></span>
+      </div>
+    </div>
+    <div class="demo-frame" hidden></div>
+    <button type="button" class="demo-expand" hidden>{t(locale, 'demoExpand')}</button>
+    <button type="button" class="demo-close" hidden>{t(locale, 'demoClose')}</button>
+  </div>
+  <figcaption class="demo-caption">
+    <span>{t(locale, 'demoNote')}</span>
+    <a href={`/demo/?${params}`}>{t(locale, 'demoOpenTab')}</a>
+  </figcaption>
+</figure>
+
+<style is:global>
+  .demo { margin: 1.5rem 0; }
+  .demo-stage { position: relative; }
+  .demo-poster { position: relative; }
+  .demo-textposter {
+    aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem; text-align: center; color: var(--sl-color-gray-2);
+    background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-gray-5); border-radius: 10px;
+  }
+  .demo-poster-action { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .demo-poster-action > * { pointer-events: auto; }
+  .demo-try, .demo-expand, .demo-close {
+    font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+    padding: 0.55rem 1.2rem; border-radius: 999px; border: 1px solid var(--sl-color-accent);
+    background: var(--sl-color-accent); color: var(--sl-color-text-invert);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+  }
+  .demo-try:hover, .demo-expand:hover, .demo-close:hover { background: var(--sl-color-accent-high); border-color: var(--sl-color-accent-high); }
+  .demo-try:focus-visible, .demo-expand:focus-visible, .demo-close:focus-visible, .demo-caption a:focus-visible, .demo-frame iframe:focus-visible {
+    outline: 3px solid var(--sl-color-text-accent); outline-offset: 2px;
+  }
+  .demo-try-link { display: none; }
+  @media (max-width: 49.999rem) {
+    .demo-try:not(.demo-try-link) { display: none; }
+    .demo-try-link { display: inline-block; }
+  }
+  .demo-status { padding: 0.4rem 1rem; border-radius: 999px; background: var(--sl-color-bg); color: var(--sl-color-text); border: 1px solid var(--sl-color-gray-5); }
+  .demo-caption { margin-top: 0.4rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+
+  .demo-stage.is-loaded { aspect-ratio: 16 / 10; min-height: 460px; }
+  .demo-stage.is-loaded .demo-poster { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 10px; background: var(--sl-color-bg); }
+  .demo-stage.is-loaded .demo-poster img { height: 100%; object-fit: cover; object-position: top left; }
+  .demo-stage.is-ready .demo-poster { display: none; }
+  .demo-frame { position: absolute; inset: 0; z-index: 1; }
+  .demo-frame iframe { width: 100%; height: 100%; display: block; border: 1px solid var(--sl-color-gray-5); border-radius: 10px; background: var(--sl-color-bg); }
+  .demo-expand { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 3; padding: 0.3rem 0.8rem; font-size: var(--sl-text-sm); }
+  .demo-close { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 3; padding: 0.3rem 0.8rem; font-size: var(--sl-text-sm); }
+
+  .demo-stage.is-expanded { position: fixed; inset: 0; z-index: 10000; aspect-ratio: auto; min-height: 0; background: var(--sl-color-bg); }
+  .demo-stage.is-expanded .demo-frame iframe { border: 0; border-radius: 0; }
+  .demo-stage.is-expanded .demo-poster { border-radius: 0; }
+  body.demo-locked { overflow: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-stage .demo-poster { transition: opacity 0.15s; }
+  }
+</style>
+
+<script>
+  const SOURCE = 'postapad-demo';
+  const siteTheme = (): 'light' | 'dark' => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+
+  const instances: { post: () => void }[] = [];
+  new MutationObserver(() => instances.forEach((i) => i.post())).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+
+  document.querySelectorAll<HTMLElement>('figure.demo').forEach((fig) => {
+    const stage = fig.querySelector<HTMLElement>('.demo-stage')!;
+    const tryBtn = fig.querySelector<HTMLButtonElement>('button.demo-try')!;
+    const status = fig.querySelector<HTMLElement>('.demo-status')!;
+    const holder = fig.querySelector<HTMLElement>('.demo-frame')!;
+    const expandBtn = fig.querySelector<HTMLButtonElement>('.demo-expand')!;
+    const closeBtn = fig.querySelector<HTMLButtonElement>('.demo-close')!;
+    const params = fig.dataset.params ?? '';
+    let iframe: HTMLIFrameElement | null = null;
+    let expanded = false;
+
+    const post = () => {
+      iframe?.contentWindow?.postMessage({ type: SOURCE, event: 'theme', theme: siteTheme() }, location.origin);
+    };
+    instances.push({ post });
+
+    const setExpanded = (on: boolean) => {
+      expanded = on;
+      stage.classList.toggle('is-expanded', on);
+      document.body.classList.toggle('demo-locked', on);
+      expandBtn.hidden = on || !iframe;
+      closeBtn.hidden = !on;
+      if (on) closeBtn.focus();
+      else expandBtn.focus();
+    };
+
+    const load = () => {
+      if (iframe) return;
+      iframe = document.createElement('iframe');
+      iframe.title = `Postapad demo: ${fig.dataset.title ?? ''}`;
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      iframe.setAttribute('loading', 'eager');
+      iframe.setAttribute('referrerpolicy', 'same-origin');
+      iframe.src = `/demo/?${params}&theme=${siteTheme()}`;
+      holder.appendChild(iframe);
+      holder.hidden = false;
+      stage.classList.add('is-loaded');
+      tryBtn.hidden = true;
+      status.textContent = fig.dataset.loadingText ?? '';
+      status.hidden = false;
+      expandBtn.hidden = false;
+    };
+
+    window.addEventListener('message', (e) => {
+      if (!iframe || e.origin !== location.origin || e.source !== iframe.contentWindow) return;
+      const d = e.data;
+      if (!d || d.type !== SOURCE) return;
+      if (d.event === 'ready') {
+        stage.classList.add('is-ready');
+        status.hidden = true;
+        post();
+        iframe.focus();
+      } else if (d.event === 'escape') {
+        if (expanded) setExpanded(false);
+        else expandBtn.focus();
+      }
+    });
+
+    tryBtn.addEventListener('click', load);
+    expandBtn.addEventListener('click', () => setExpanded(true));
+    closeBtn.addEventListener('click', () => setExpanded(false));
+    document.addEventListener('keydown', (e) => {
+      if (expanded && e.key === 'Escape') setExpanded(false);
+    });
+    // Keep keyboard focus inside the full-screen demo.
+    document.addEventListener('focusin', (e) => {
+      if (expanded && e.target instanceof Node && !stage.contains(e.target)) closeBtn.focus();
+    });
+  });
+</script>

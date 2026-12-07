@@ -3,7 +3,7 @@ title: Search and the command palette
 description: Find notes with the search box and its operators, and run any command by name.
 ---
 
-import Shot from '../../../components/Shot.astro';
+import Demo from '../../../components/Demo.astro';
 
 ## Searching notes
 
@@ -26,7 +26,7 @@ Combine words with operators to narrow things down. The **?** button next to the
 
 Put a minus in front of an operator to leave those notes out, for example `-label:done`. Use quotes around a value with spaces, for example `topic:"my topic"`. An operator Postapad doesn't know is searched as plain text.
 
-<Shot name="search-help" alt="The search box with the list of operators open" />
+<Demo scene="search" poster="search-help" alt="The search box with the list of operators open" />
 
 ## The command palette
 
@@ -34,4 +34,4 @@ Press Ctrl+K (Cmd+K on a Mac), or choose **View > Command palette**. Type part o
 
 It is the quickest way to reach things you can't remember the menu for, such as **Show recent changes**, **Show the network graph of notes** or **Random note**.
 
-<Shot name="command-palette" alt="The command palette with a few matching commands" />
+<Demo scene="palette" poster="command-palette" alt="The command palette with a few matching commands" />
