@@ -1,0 +1,37 @@
+---
+title: Writing and the three views
+description: Write in Markdown, see it formatted as you type, and switch views any time.
+---
+
+import Shot from '../../../components/Shot.astro';
+
+Postapad notes are plain Markdown. You can write the marks yourself, or let the editor show the result as you type. The text you wrote is never changed by switching views.
+
+## The three views
+
+<Shot name="main-formatted" alt="A note in the Formatted view, with the toolbar above the editor." />
+
+Pick a view with the buttons above the editor, from **View**, or in **Settings > Notes** (Editor view).
+
+- **Markdown** shows the plain text, marks and all.
+- **Formatted** shows headings, bold, lists, quotes and code blocks the way they will look. The Markdown marks appear only on the line where your cursor is.
+- **WYSIWYG** hides the marks wherever the cursor is. Table cells can be edited right in place.
+
+## Formatting
+
+Use the **Format** menu or the toolbar: bold, italic, strikethrough, inline code, heading, bulleted and numbered lists, checklist and quote. The same commands are in the command palette.
+
+- **Lists** continue when you press Enter.
+- **Tab** indents a list item. To leave the editor with the keyboard, press Esc, then Tab.
+- **Checklist** boxes can be clicked.
+- In the WYSIWYG view, typing at the end of bold text keeps it bold, and Backspace at the start of a heading or list item removes just that formatting.
+
+## Code
+
+Put code in a fenced block and add a language after the opening fence, such as `js` or `python`. It is colored in every view. The colors cover JavaScript, TypeScript, Python, JSON, CSS, HTML, Markdown, Rust, shell, SQL, YAML, Java, C and C++.
+
+For a note that is only code, choose **Notes > Code note**. The whole note then shows as plain monospace text: no Markdown is drawn, Enter does not continue lists, and nothing in the text changes. Choose it again to turn it off.
+
+## Korean and other IME input
+
+Names and text in Korean and other languages work in labels, lists and everywhere else you type.

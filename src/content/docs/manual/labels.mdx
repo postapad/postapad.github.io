@@ -1,0 +1,43 @@
+---
+title: Labels and checklists
+description: Mark things with labels, resolve them, and see them all in one place.
+---
+
+import Shot from '../../../components/Shot.astro';
+
+A label is a short word in square brackets, like `[important]`, that you put in a note. A checklist item is a line that starts with a box. Both help you keep track of what is still open.
+
+## Using labels
+
+In the Formatted and WYSIWYG views, a defined label shows as a colored chip. The brackets appear where your cursor is.
+
+- Press **Ctrl+Shift+1** to **9** to insert the first nine labels.
+- Or type the label in brackets yourself.
+
+## Resolving
+
+Put the cursor on a label and press **Ctrl+Shift+Enter** (**Cmd+Shift+Enter** on a Mac). The label is struck through. Press it again to reopen it. The same menu entry is **Labels > Resolve or reopen label at cursor**, and there is a small Resolve button next to the label.
+
+On a checklist line without a label, the same keys check or uncheck the box.
+
+A resolved label is never deleted. It stays in the note, crossed out.
+
+## When it was done
+
+When you check a box or resolve a label, Postapad writes the date and time next to it, and shows it as a small chip such as "✓ 2026-12-06 14:03". Reopening removes it again. Items finished before this existed have no time.
+
+To turn it off, clear **Settings > Notes > Record resolve time**.
+
+## See everything
+
+Open **Labels** or **Checkboxes** from the sidebar, the Notes menu or the command palette. They list every label and checkbox across all your notes, with the note title and line. You can resolve a label or tick a box right in the list, and only that one spot changes in the note. The Resolved column can be sorted, newest or oldest first.
+
+## Edit your labels
+
+<Shot name="label-definitions-dialog" alt="The label definitions window, where labels are added, renamed and recolored." />
+
+Choose **Labels > Edit label definitions...** to add, rename, recolor and reorder labels. Names in any language work.
+
+When you rename a label, Postapad first tells you how many notes would change. You can rename and rewrite your notes, rename only, or cancel. Labels already crossed out stay crossed out, and code is left alone.
+
+Your label definitions are saved with your notes, so they come along when you export everything.

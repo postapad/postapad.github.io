@@ -1,0 +1,36 @@
+---
+title: Due dates and the calendar
+description: Give a line or a note a due date and see it on a calendar.
+---
+
+import Shot from '../../../components/Shot.astro';
+
+## Setting a date
+
+- **A line:** put the cursor on it and choose **Format > Set due date…** or **Set start date…**.
+- **A whole note:** choose **Notes > Set due date of this note…** or **Set start date of this note…**. You can also fill in the Start and Due fields in the Properties panel.
+
+A date is written at the end of the line, for example `📅 2026-12-10` for a due date and `🛫 2026-12-07` for a start date. It shows as a small chip. Click the chip to change the date.
+
+## Overdue
+
+A note with a due date, or with an open task that has one, shows a due badge in the sidebar. It turns red when the date has passed. The sort menu has **Due date**.
+
+## The calendar
+
+<Shot name="date-picker" alt="The date picker used to set a due date." />
+
+Open it from the app bar, the **View** menu or the **Notes** menu. It shows every date in your notes on a month grid, and has a Week view too.
+
+- Click an item to open the note at that line, or tick a task in place.
+- Arrow keys move between days, Page Up and Page Down change the month, and Enter opens the day.
+- Drag an item to another day to reschedule it. The toast has an Undo.
+- The calendar shows how many items are overdue.
+
+## Due view
+
+**Show what is due** lists overdue, today and upcoming work. A **Hide done** switch hides finished items.
+
+## Finding by date
+
+In search, use `due:` and `start:`, for example `due:overdue`, `due:today`, `due:week` or `due:2026-12`. `has:due` finds items with a due date.
