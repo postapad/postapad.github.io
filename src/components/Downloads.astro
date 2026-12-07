@@ -1,27 +1,31 @@
 ---
 import { APP_URL } from '../site';
+import { t, type Locale } from '../i18n/strings';
 import { getLatestRelease, RELEASES_ALL_URL, RELEASES_LATEST_URL } from '../lib/release';
 
 const release = await getLatestRelease();
+const locale: Locale = Astro.url.pathname.startsWith('/ko/') ? 'ko' : 'en';
+const ko = locale === 'ko';
+const manualDesktop = ko ? '/ko/manual/desktop/' : '/manual/desktop/';
 ---
 
 <div class="downloads">
   <p>
-    No install needed: <a href={APP_URL}>open the web app</a>.
+    {t(locale, 'dlNoInstall')} <a href={APP_URL}>{t(locale, 'dlOpenWebApp')}</a>{ko ? '' : '.'}
   </p>
 
   {
     release ? (
       <>
         <p>
-          Latest version: <strong>{release.version}</strong> ({release.date}).
+          {t(locale, 'dlLatest')} <strong>{release.version}</strong> ({release.date}).
         </p>
         <table>
           <thead>
             <tr>
-              <th>For</th>
-              <th>File</th>
-              <th>Size</th>
+              <th>{t(locale, 'dlColFor')}</th>
+              <th>{t(locale, 'dlColFile')}</th>
+              <th>{t(locale, 'dlColSize')}</th>
             </tr>
           </thead>
           <tbody>
@@ -39,21 +43,21 @@ const release = await getLatestRelease();
         <p>
           {release.checksumsUrl && (
             <>
-              <a href={release.checksumsUrl}>Checksums (SHA256SUMS.txt)</a> ·{' '}
+              <a href={release.checksumsUrl}>{t(locale, 'dlChecksums')}</a> ·{' '}
             </>
           )}
-          <a href={RELEASES_ALL_URL}>All releases</a>
+          <a href={RELEASES_ALL_URL}>{t(locale, 'dlAllReleases')}</a>
         </p>
       </>
     ) : (
       <p>
-        Download the newest version from the <a href={RELEASES_LATEST_URL}>Releases page</a>.
+        {t(locale, 'dlFallbackBefore')} <a href={RELEASES_LATEST_URL}>{t(locale, 'dlFallbackLink')}</a>{ko ? '에서 내려받으세요.' : '.'}
       </p>
     )
   }
 
   <p>
-    Not signed yet: your system warns you the first time. See <a href="/manual/desktop/">Install the desktop app</a>.
+    {t(locale, 'dlNotSigned')} <a href={manualDesktop}>{t(locale, 'dlDesktopLink')}</a>{ko ? '를 보세요.' : '.'}
   </p>
 </div>
 

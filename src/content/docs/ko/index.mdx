@@ -1,7 +1,91 @@
 ---
-title: Postapad
-description: 문서를 위한 로컬 우선 노트 앱.
+title: 세컨드 브레인을 위한 노트 앱
+description: 적어 두고, 서로 잇고, 다시 찾아 쓰세요. 노트는 내 기기에, 평범한 Markdown 그대로 보관됩니다.
 template: splash
 hero:
-  tagline: 준비 중입니다.
+  tagline: 적어 두고, 서로 잇고, 다시 찾아 쓰세요. 노트는 내 기기에, 평범한 Markdown 그대로 보관됩니다.
+  image:
+    alt: 체크리스트, 마감일, 다른 노트로 가는 링크가 있는 프로젝트 계획 노트.
+    dark: ../../../assets/shots/main-formatted-dark.webp
+    light: ../../../assets/shots/main-formatted-light.webp
+  actions:
+    - text: 웹 앱 열기
+      link: https://postapad.isaack.dev
+      icon: right-arrow
+    - text: 다운로드
+      link: /ko/download/
+      variant: secondary
+    - text: 매뉴얼 읽기
+      link: /ko/manual/
+      variant: minimal
 ---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Shot from '../../../components/Shot.astro';
+
+## 쓰는 방법은 두 가지
+
+<CardGrid>
+  <Card title="브라우저에서" icon="laptop">
+    Chrome, Edge, Firefox, Safari에서 열면 됩니다. 한 번 방문하면 오프라인에서도 동작하고, Chrome, Edge, Safari에서는 앱으로 설치할 수도 있습니다.
+  </Card>
+  <Card title="데스크톱에서" icon="rocket">
+    Windows, macOS(Apple silicon과 Intel), Linux에서 쓸 수 있습니다. 노트는 직접 고른 폴더 안의 평범한 `.md` 파일입니다.
+  </Card>
+</CardGrid>
+
+Postapad는 무료 오픈 소스입니다. 계정은 필요 없습니다.
+
+## 할 수 있는 일
+
+<CardGrid>
+  <Card title="쓰기" icon="pencil">
+    - 같은 글을 세 가지 보기로 편집합니다. 마크다운, 서식, 위지윅.
+    - `[todo]`처럼 라벨로 줄을 표시하고, 끝나면 취소선을 긋습니다.
+    - 마감일을 넣고 달력에서 확인합니다.
+  </Card>
+  <Card title="잇기" icon="random">
+    - `[[`를 입력해 다른 노트로 링크합니다. 백링크에서 이 노트를 가리키는 노트를 볼 수 있습니다.
+    - 노트 안에 다른 노트를 끼워 넣고, 소제목을 개요로 볼 수 있습니다.
+    - 그래프와 링크 관리에서 노트가 어떻게 이어지는지 봅니다.
+  </Card>
+  <Card title="정리하기" icon="list-format">
+    - 그룹, 주제, 고정, 보관함, 되살릴 수 있는 휴지통.
+    - 노트를 스티커로 붙여 옮기고 서로 이을 수 있는 스티커 보드.
+    - 모든 노트를 한 표에 모은 대시보드와, 되돌릴 수 있는 일괄 작업.
+  </Card>
+  <Card title="그리고 조금 더" icon="star">
+    - 노트를 Beamer 슬라이드로 내보내기.
+    - 큐비컬과 클래식, 두 가지 모양을 밝게 또는 어둡게.
+    - 곁에 있어 줄 고양이. 켜기 전에는 나타나지 않습니다.
+  </Card>
+</CardGrid>
+
+<Shot name="panels-all" alt="노트 옆에 속성, 개요, 백링크가 열려 있는 모습." />
+
+<Shot name="board" alt="노트가 스티커로 놓이고 선으로 이어진 스티커 보드." />
+
+## 노트는 온전히 내 것
+
+- **평범한 파일.** 노트는 Markdown입니다. 다른 편집기에서도 열 수 있고, 몇 년 뒤에도 읽을 수 있습니다.
+- **기본은 네트워크 없음.** 계정도, 분석도 없고, 다른 사이트의 글꼴이나 스크립트도 쓰지 않습니다.
+- **모르는 사이에 지워지지 않습니다.** 삭제하면 노트가 휴지통으로 갑니다. 라벨을 해결해도 지우지 않고 취소선만 긋습니다.
+- **브라우저의 노트는 백업하세요.** 브라우저에서는 노트가 그 브라우저의 저장 공간에 있고, 브라우저가 이를 비울 수 있습니다. 가끔 `.zip`으로 내보내거나, 노트가 폴더 속 파일로 남는 데스크톱 앱을 쓰세요.
+
+## 원할 때만 쓰는 기능
+
+- **내 키로 쓰는 AI.** Claude, OpenAI 호환 서버, Ollama나 LM Studio 같은 로컬 모델을 쓸 수 있습니다. 제안을 수락하기 전에는 아무것도 바뀌지 않습니다.
+- **내 GitHub 저장소로 백업.** 동기화를 누르기 전에는 아무것도 보내지 않습니다. 그 저장소는 GitHub가 읽을 수 있으니 비공개 저장소가 더 안전합니다.
+
+두 기능 모두 직접 켜기 전에는 꺼져 있습니다.
+
+## 아직 초기 단계입니다
+
+Postapad는 아직 초기 단계라 빠르게 바뀝니다. 매일 쓸 수 있지만, 중요한 노트는 백업해 두세요. 데스크톱 앱은 아직 코드 서명이 되어 있지 않아 처음 열 때 시스템 경고가 나옵니다. [어떻게 되는지 보기](/ko/manual/desktop/)
+
+## 시작하기
+
+- [웹 앱 열기](https://postapad.isaack.dev)
+- [다운로드](/ko/download/)
+- [매뉴얼 읽기](/ko/manual/)
+- [GitHub](https://github.com/postapad/postapad)
