@@ -1,0 +1,76 @@
+---
+import { APP_URL } from '../site';
+import { getLatestRelease, RELEASES_ALL_URL, RELEASES_LATEST_URL } from '../lib/release';
+
+const release = await getLatestRelease();
+---
+
+<div class="downloads">
+  <p>
+    No install needed: <a href={APP_URL}>open the web app</a>.
+  </p>
+
+  {
+    release ? (
+      <>
+        <p>
+          Latest version: <strong>{release.version}</strong> ({release.date}).
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>For</th>
+              <th>File</th>
+              <th>Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            {release.installers.map((a) => (
+              <tr data-platform={a.id}>
+                <td>{a.label}</td>
+                <td>
+                  <a href={a.url}>{a.name}</a>
+                </td>
+                <td>{a.sizeMB} MB</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          {release.checksumsUrl && (
+            <>
+              <a href={release.checksumsUrl}>Checksums (SHA256SUMS.txt)</a> ·{' '}
+            </>
+          )}
+          <a href={RELEASES_ALL_URL}>All releases</a>
+        </p>
+      </>
+    ) : (
+      <p>
+        Download the newest version from the <a href={RELEASES_LATEST_URL}>Releases page</a>.
+      </p>
+    )
+  }
+
+  <p>
+    Not signed yet: your system warns you the first time. See <a href="/manual/desktop/">Install the desktop app</a>.
+  </p>
+</div>
+
+<script is:inline>
+  // Highlight the row for this computer. Works without it; no network.
+  (function () {
+    var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
+    var ids = /win/.test(p) ? ['windows'] : /mac/.test(p) ? ['mac-arm64', 'mac-x64'] : /linux/.test(p) ? ['linux-deb', 'linux-rpm', 'linux-appimage'] : [];
+    ids.forEach(function (id) {
+      var r = document.querySelector('.downloads tr[data-platform="' + id + '"]');
+      if (r) r.classList.add('is-yours');
+    });
+  })();
+</script>
+
+<style>
+  .downloads :global(tr.is-yours) {
+    background: var(--sl-color-gray-6);
+  }
+</style>
