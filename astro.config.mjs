@@ -23,7 +23,8 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Postapad',
-      logo: { src: './src/assets/logo.svg', alt: 'Postapad' },
+      logo: { src: './src/assets/logo.svg', alt: '' },
+      components: { Header: './src/components/Header.astro', Hero: './src/components/Hero.astro', Footer: './src/components/Footer.astro' },
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: {

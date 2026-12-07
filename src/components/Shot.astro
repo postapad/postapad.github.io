@@ -9,9 +9,10 @@ interface Props {
   alt: string;
   width?: number;
   loading?: 'lazy' | 'eager';
+  caption?: string;
 }
 
-const { name, alt, width = 1200, loading = 'lazy' } = Astro.props;
+const { name, alt, width = 1200, loading = 'lazy', caption } = Astro.props;
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.webp', { eager: true });
 const pick = (theme: 'light' | 'dark') => {
   const found = shots[`../assets/shots/${name}-${theme}.webp`];
@@ -22,14 +23,16 @@ const light = pick('light');
 const dark = pick('dark');
 ---
 
-<span class="shot">
+<figure class="shot">
   <Image class="shot-light" src={light} alt={alt} width={width} loading={loading} />
-  <Image class="shot-dark" src={dark} alt="" aria-hidden="true" width={width} loading={loading} />
-</span>
+  <Image class="shot-dark" src={dark} alt={alt} width={width} loading={loading} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
 
 <style is:global>
   .shot { display: block; }
   .shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--sl-color-gray-5); }
+  /* The inactive variant is display:none, so it leaves the accessibility tree and the alt is read once. */
   :root:not([data-theme='light']) .shot-light { display: none; }
   :root[data-theme='light'] .shot-dark { display: none; }
 </style>

@@ -26,6 +26,10 @@ export const strings = {
     demoClose: 'Close',
     demoNote: 'Live demo — nothing you type is kept.',
     demoOpenTab: 'Open the demo in this tab',
+    footerOpenSource: 'Free and open source',
+    footerNoTracking: 'No tracking',
+    footerGithub: 'GitHub',
+    langNav: 'Language',
   },
   ko: {
     openApp: '웹 앱 열기',
@@ -50,6 +54,10 @@ export const strings = {
     demoClose: '닫기',
     demoNote: '실제 앱 데모입니다. 입력한 내용은 저장되지 않습니다.',
     demoOpenTab: '이 탭에서 데모 열기',
+    footerOpenSource: '무료 오픈 소스',
+    footerNoTracking: '추적 없음',
+    footerGithub: 'GitHub',
+    langNav: '언어',
   },
 } satisfies Record<Locale, Record<string, string>>;
 

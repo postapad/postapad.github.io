@@ -1,0 +1,148 @@
+---
+// Starlight's header plus, on phones, language / theme / GitHub controls on pages
+// that have no sidebar (landing, download, 404), where the mobile menu does not exist.
+// On the 404 page of the Korean site, the page body is swapped to the Korean 404
+// (static hosting serves one 404.html for every path).
+import config from 'virtual:starlight/user-config';
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const shouldRenderSearch =
+  config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+const is404 = Astro.locals.starlightRoute.id === '404' || Astro.locals.starlightRoute.entry?.id === '404';
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex"><SiteTitle /></div>
+  <div class="sl-flex print:hidden">{shouldRenderSearch && <Search />}</div>
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <div class="sl-flex social-icons"><SocialIcons /></div>
+    <ThemeSelect />
+    <LanguageSelect />
+  </div>
+  <div class="phone-group sl-flex print:hidden">
+    <SocialIcons />
+    <ThemeSelect />
+    <LanguageSelect />
+  </div>
+</div>
+
+{is404 && <meta name="pp-404" content="1" />}
+
+<script>
+  if (document.querySelector('meta[name="pp-404"]') && /^\/ko(\/|$)/.test(location.pathname)) {
+    fetch('/ko/404/')
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+      .then((html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const body = doc.querySelector('.sl-markdown-content');
+        const mine = document.querySelector('.sl-markdown-content');
+        const h1 = document.querySelector('main h1, #_top');
+        const newH1 = doc.querySelector('main h1, #_top');
+        if (!body || !mine) return;
+        mine.innerHTML = body.innerHTML;
+        if (h1 && newH1) h1.textContent = newH1.textContent;
+        document.title = doc.title;
+        document.documentElement.lang = 'ko';
+      })
+      .catch(() => {});
+  }
+</script>
+
+<style>
+  @layer starlight.core {
+    .header {
+      display: flex;
+      gap: var(--sl-nav-gap);
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+    .title-wrapper {
+      overflow: clip;
+      padding: 0.25rem;
+      margin: -0.25rem;
+      min-width: 0;
+    }
+    .right-group,
+    .social-icons {
+      gap: 1rem;
+      align-items: center;
+    }
+    .social-icons::after {
+      content: '';
+      height: 2rem;
+      border-inline-end: 1px solid var(--sl-color-gray-5);
+    }
+    @media (min-width: 50rem) {
+      :global(:root[data-has-sidebar]) {
+        --__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+      }
+      :global(:root:not([data-has-toc])) {
+        --__toc-width: 0rem;
+      }
+      .header {
+        --__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+        --__main-column-fr: calc(
+          (
+              100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+                (2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+                var(--sl-content-width)
+            ) / 2
+        );
+        display: grid;
+        grid-template-columns:
+          minmax(
+            calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
+            auto
+          )
+          1fr auto;
+        align-content: center;
+      }
+    }
+  }
+
+  /* Phone-only group: only where there is no sidebar (and so no mobile menu). */
+  .phone-group {
+    display: none;
+  }
+  @media (max-width: 49.999rem) {
+    :global(:root:not([data-has-sidebar])) .phone-group {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .phone-group :global(label) {
+      width: 2.5rem;
+      height: 2.5rem;
+      justify-content: center;
+    }
+    .phone-group :global(label select) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+    }
+    .phone-group :global(label .label-icon) {
+      position: static;
+      font-size: 1.25rem;
+    }
+    .phone-group :global(label .caret) {
+      display: none;
+    }
+    .phone-group :global(a.sl-flex) {
+      width: 2.5rem;
+      height: 2.5rem;
+      margin: 0;
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+</style>
