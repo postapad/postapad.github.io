@@ -49,7 +49,7 @@ const label = `${t(locale, 'demoTry')}: ${alt}`;
 </figure>
 
 <style is:global>
-  .demo { margin: 1.5rem 0; }
+  .demo { margin: 1.75rem 0; min-width: 0; max-width: 100%; }
   .demo-stage { position: relative; }
   .demo-poster { position: relative; }
   .demo-textposter {
@@ -77,7 +77,9 @@ const label = `${t(locale, 'demoTry')}: ${alt}`;
   .demo-status { padding: 0.4rem 1rem; border-radius: 999px; background: var(--sl-color-bg); color: var(--sl-color-text); border: 1px solid var(--sl-color-gray-5); }
   .demo-caption { margin-top: 0.4rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 
-  .demo-stage.is-loaded { aspect-ratio: 16 / 10; min-height: 460px; }
+  .demo-stage { isolation: isolate; min-width: 0; max-width: 100%; }
+  .demo-stage.is-loaded { aspect-ratio: 16 / 10; }
+  @media (max-width: 72rem) { .demo-stage.is-loaded { aspect-ratio: 4 / 3; } }
   .demo-stage.is-loaded .demo-poster { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 10px; background: var(--sl-color-bg); }
   .demo-stage.is-loaded .demo-poster img { height: 100%; object-fit: cover; object-position: top left; }
   .demo-stage.is-ready .demo-poster { display: none; }
@@ -86,7 +88,7 @@ const label = `${t(locale, 'demoTry')}: ${alt}`;
   .demo-expand { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 3; padding: 0.3rem 0.8rem; font-size: var(--sl-text-sm); }
   .demo-close { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 3; padding: 0.3rem 0.8rem; font-size: var(--sl-text-sm); }
 
-  .demo-stage.is-expanded { position: fixed; inset: 0; z-index: 10000; aspect-ratio: auto; min-height: 0; background: var(--sl-color-bg); }
+  .demo-stage.is-expanded { position: fixed; inset: 0; z-index: 10000; aspect-ratio: auto; background: var(--sl-color-bg); }
   .demo-stage.is-expanded .demo-frame iframe { border: 0; border-radius: 0; }
   .demo-stage.is-expanded .demo-poster { border-radius: 0; }
   body.demo-locked { overflow: hidden; }
