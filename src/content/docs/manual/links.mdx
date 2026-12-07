@@ -1,6 +1,49 @@
 ---
 title: Linking notes
-description: Linking notes.
+description: Link notes to each other, see what points back, and find notes that are missing or alone.
 ---
 
-This page is being written.
+import Shot from '../../../components/Shot.astro';
+
+Links are what turn a pile of notes into something you can walk through. A link is just text in the note, so it stays readable in any other editor.
+
+<Shot name="panels-all" alt="Postapad with the backlinks and outline panels open next to a note" />
+
+## Link to another note
+
+- Type `[[`. A list of your notes appears. Keep typing to narrow it, then press Enter to insert a link.
+- Or use the **Link to note** button, **Insert** menu, or press Ctrl+Shift+K (Cmd+Shift+K on a Mac). If you selected some words first, they become the text of the link.
+- Drag a note from the sidebar into the editor to drop a link at that spot. One Undo takes it back.
+
+In the Formatted and WYSIWYG views a link looks like a small chip. A plain click only puts the caret in it, so you can still edit the text. Double-click the chip to open the linked note, or click it once and press the **Open** button next to it. In the Markdown view, Ctrl+click (Cmd+click on a Mac) opens it.
+
+## Links to notes that don't exist yet
+
+A link to a note that isn't there yet is drawn in red. Click it with Ctrl (Cmd on a Mac) and choose **Create note**. The new note gets that title and starts in the same group as the note you linked from. The list that opens when you type `[[` also ends with **Create note "…"** when nothing matches what you typed.
+
+## Backlinks
+
+Open **View > Show backlinks** to see which notes link to the one you are reading, with the line each link sits on. Click an entry to open that note.
+
+## Embed a note inside another
+
+An embed shows another note right inside the one you're writing. It is read-only there; click the box to open the note.
+
+Choose **Insert > Embed note**, or pick **Show the note inline (embed)** in the **Link to note** picker. **Show as link** turns an embed back into a normal link. If the note is missing, in the Trash, or would show itself, the box tells you why.
+
+## Where you came from
+
+When you follow links from note to note, a trail above the editor shows the notes you came through. Its back button, or any earlier note in the trail, takes you back.
+
+## Outline
+
+**View > Show outline** lists the headings of the open note, like a table of contents. Click a heading to jump to it. The small `[[ ]]` button next to a heading copies a link to that heading.
+
+## Graph and Links view
+
+- **Notes > Show the network graph of notes** draws your notes as dots and the links between them as lines. Click a dot to open the note. You can filter by group or topic. With a very large number of notes it shows one circle per group instead; choose a group to look inside.
+- **Notes > Show link maintenance** (also in the **View** menu) is the Links view. It lists notes that links point at but that don't exist yet (with a **Create note** button), notes that no other note links to, and notes that share a title.
+
+## After you rename a note
+
+Links keep working when you rename a note, but they may still show the old title. After a rename, a message offers **Update link texts**. It lists the notes that would change, and it changes only the link texts, and only after you confirm. You can also find it in the **Notes** menu and the command palette.

@@ -1,0 +1,37 @@
+---
+title: Search and the command palette
+description: Find notes with the search box and its operators, and run any command by name.
+---
+
+import Shot from '../../../components/Shot.astro';
+
+## Searching notes
+
+Type in the **Search notes** box above the sidebar list. The list narrows as you type. If you have a lot of notes, Postapad may still be reading some of them, and more results can appear after a moment.
+
+### Operators
+
+Combine words with operators to narrow things down. The **?** button next to the search box lists them.
+
+| Write | To find |
+| --- | --- |
+| `label:name` | Notes with the label `[name]` |
+| `topic:name` | Notes with that topic |
+| `color:red` | Notes with that colour |
+| `after:2026-01-15` | Notes changed on or after a date |
+| `before:2026-02` | Notes changed before a date |
+| `is:archived` | Archived notes (`is:pinned` for pinned ones) |
+| `has:attachment` | Notes that link an attachment |
+| `due:` and `start:` | Notes or open lines by due or start date, such as `due:today`, `due:overdue` or `due:2026-12` |
+
+Put a minus in front of an operator to leave those notes out, for example `-label:done`. Use quotes around a value with spaces, for example `topic:"my topic"`. An operator Postapad doesn't know is searched as plain text.
+
+<Shot name="search-help" alt="The search box with the list of operators open" />
+
+## The command palette
+
+Press Ctrl+K (Cmd+K on a Mac), or choose **View > Command palette**. Type part of a command's name, including its Korean name, and press Enter to run it. The commands you use most often come first.
+
+It is the quickest way to reach things you can't remember the menu for, such as **Show recent changes**, **Show the network graph of notes** or **Random note**.
+
+<Shot name="command-palette" alt="The command palette with a few matching commands" />
