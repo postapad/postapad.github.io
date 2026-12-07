@@ -1,7 +1,91 @@
 ---
-title: Postapad
-description: A local-first notepad for your documents.
+title: A note app for your second brain
+description: Write things down, link them together and find them again. Your notes stay on your device, as plain Markdown.
 template: splash
 hero:
-  tagline: This page is being written.
+  tagline: Write things down, link them together and find them again. Your notes stay on your device, as plain Markdown.
+  image:
+    alt: A project plan note in Postapad with a checklist, due dates and links to other notes.
+    dark: ../../assets/shots/main-formatted-dark.webp
+    light: ../../assets/shots/main-formatted-light.webp
+  actions:
+    - text: Open the web app
+      link: https://postapad.isaack.dev
+      icon: right-arrow
+    - text: Download
+      link: /download/
+      variant: secondary
+    - text: Read the manual
+      link: /manual/
+      variant: minimal
 ---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Shot from '../../components/Shot.astro';
+
+## Two ways to use it
+
+<CardGrid>
+  <Card title="In your browser" icon="laptop">
+    Open it in Chrome, Edge, Firefox or Safari. It works offline after your first visit, and you can install it as an app in Chrome, Edge and Safari.
+  </Card>
+  <Card title="On your desktop" icon="rocket">
+    For Windows, macOS (Apple silicon and Intel) and Linux. Your notes are ordinary `.md` files in a folder you choose.
+  </Card>
+</CardGrid>
+
+Postapad is free and open source. You don't need an account.
+
+## What you can do
+
+<CardGrid>
+  <Card title="Write" icon="pencil">
+    - Three views of the same text: plain Markdown, formatted, and WYSIWYG.
+    - Mark lines with labels like `[todo]`, then strike them through when they're done.
+    - Add due dates and see them in a calendar.
+  </Card>
+  <Card title="Connect" icon="random">
+    - Type `[[` to link to another note. Backlinks show what points back to it.
+    - Embed one note in another, and see a note's headings as an outline.
+    - A graph and a Links view show how your notes fit together.
+  </Card>
+  <Card title="Organize" icon="list-format">
+    - Groups, topics, pins, an archive and a trash you can restore from.
+    - A sticky board where notes become stickers you can move and connect.
+    - A dashboard with every note in one table, with bulk actions you can undo.
+  </Card>
+  <Card title="And a little more" icon="star">
+    - Export a note as Beamer slides.
+    - Two looks, Cubical and Classic, in light or dark.
+    - A cat, if you'd like some company. It's off unless you turn it on.
+  </Card>
+</CardGrid>
+
+<Shot name="panels-all" alt="A note open beside its properties, outline and backlinks." />
+
+<Shot name="board" alt="A sticky board where notes are laid out as stickers and connected with lines." />
+
+## Your notes stay yours
+
+- **Plain files.** Notes are Markdown. You can open them in any other editor and still read them years from now.
+- **No network by default.** No account, no analytics, and no fonts or scripts from other sites.
+- **Nothing is deleted behind your back.** Deleting moves a note to the trash. Resolving a label strikes it through instead of removing it.
+- **Back up your browser notes.** In the browser, notes live in that browser's storage on your device, and browsers can clear it. Export a `.zip` now and then, or use the desktop app, where your notes are files in a folder.
+
+## Optional, when you want it
+
+- **AI with your own key.** Use Claude, an OpenAI-compatible server, or a local model such as Ollama or LM Studio. A suggestion changes nothing until you accept it.
+- **Back up to your own GitHub repository.** Nothing is sent until you press Sync. GitHub can read that repository, so a private one is the safer choice.
+
+Both are off until you turn them on.
+
+## Early, and honest about it
+
+Postapad is still early and changes quickly. You can use it every day, but keep a backup of notes that matter. The desktop builds are not code-signed yet, so your system warns you the first time you open one. [Here is what to expect](/manual/desktop/).
+
+## Start here
+
+- [Open the web app](https://postapad.isaack.dev)
+- [Download](/download/)
+- [Read the manual](/manual/)
+- [GitHub](https://github.com/postapad/postapad)
