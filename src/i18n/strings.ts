@@ -5,7 +5,7 @@ export type Locale = 'en' | 'ko';
 export const strings = {
   en: {
     openApp: 'Open the web app',
-    licence: 'MIT licence',
+    licence: 'MIT License',
     fonts: 'Fonts: Pretendard (SIL OFL)',
     dlYours: 'Your computer',
     dlNoInstall: 'No install needed:',
@@ -30,6 +30,8 @@ export const strings = {
     footerNoTracking: 'No tracking',
     footerGithub: 'GitHub',
     langNav: 'Language',
+    themeToLight: 'Switch to light theme',
+    themeToDark: 'Switch to dark theme',
   },
   ko: {
     openApp: '웹 앱 열기',
@@ -58,6 +60,8 @@ export const strings = {
     footerNoTracking: '추적 없음',
     footerGithub: 'GitHub',
     langNav: '언어',
+    themeToLight: '밝은 테마로 전환',
+    themeToDark: '어두운 테마로 전환',
   },
 } satisfies Record<Locale, Record<string, string>>;
 

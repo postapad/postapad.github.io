@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import remarkCjkFriendly from 'remark-cjk-friendly';
 import starlightLinksValidator from 'starlight-links-validator';
 
 const CSP = [
@@ -20,11 +21,13 @@ const item = (slug, en, ko) => ({ slug, label: en, translations: { ko } });
 export default defineConfig({
   site: 'https://postapad.github.io',
   base: '/',
+  // Lets **bold** end in punctuation right before a Hangul particle (CommonMark would not close it).
+  markdown: { remarkPlugins: [remarkCjkFriendly] },
   integrations: [
     starlight({
       title: 'Postapad',
       logo: { src: './src/assets/logo.svg', alt: '' },
-      components: { Header: './src/components/Header.astro', Hero: './src/components/Hero.astro', Footer: './src/components/Footer.astro' },
+      components: { Header: './src/components/Header.astro', Hero: './src/components/Hero.astro', Footer: './src/components/Footer.astro', ThemeSelect: './src/components/ThemeSelect.astro' },
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: {

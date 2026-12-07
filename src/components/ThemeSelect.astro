@@ -1,0 +1,77 @@
+---
+// One-click light/dark toggle (replaces Starlight's three-way select, whose labels
+// were cut off in Korean). A first visit still follows the system setting.
+import { t, type Locale } from '../i18n/strings';
+
+const locale: Locale = Astro.currentLocale === 'ko' ? 'ko' : 'en';
+---
+
+<pp-theme-toggle>
+  <button
+    type="button"
+    class="theme-toggle"
+    data-to-light={t(locale, 'themeToLight')}
+    data-to-dark={t(locale, 'themeToDark')}
+    aria-label={t(locale, 'themeToLight')}
+    title={t(locale, 'themeToLight')}
+  >
+    <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+    </svg>
+  </button>
+</pp-theme-toggle>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--pp-radius-control, 8px);
+    background: transparent;
+    color: var(--sl-color-gray-1);
+    cursor: pointer;
+  }
+  .theme-toggle:hover {
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+  }
+  /* Show the icon of the theme you will switch to. */
+  :global(:root[data-theme='light']) .icon-sun,
+  :global(:root:not([data-theme='light'])) .icon-moon {
+    display: none;
+  }
+</style>
+
+<script>
+  const KEY = 'starlight-theme';
+  const apply = () => {
+    const light = document.documentElement.dataset.theme === 'light';
+    document.querySelectorAll<HTMLButtonElement>('pp-theme-toggle .theme-toggle').forEach((b) => {
+      const label = (light ? b.dataset.toDark : b.dataset.toLight) ?? '';
+      b.setAttribute('aria-label', label);
+      b.title = label;
+    });
+  };
+  class PpThemeToggle extends HTMLElement {
+    connectedCallback() {
+      this.querySelector('button')?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem(KEY, next);
+        } catch {}
+        apply();
+      });
+      apply();
+    }
+  }
+  customElements.define('pp-theme-toggle', PpThemeToggle);
+</script>

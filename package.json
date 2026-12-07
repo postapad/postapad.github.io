@@ -16,8 +16,10 @@
     "demo:bump": "node scripts/bump-demo.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/starlight": "^0.43.2",
     "astro": "^7.4.14",
+    "remark-cjk-friendly": "^2.3.4",
     "starlight-links-validator": "^0.27.1"
   },
   "devDependencies": {

@@ -5,10 +5,10 @@ import { t, type Locale } from '../i18n/strings';
 
 const locale: Locale = Astro.currentLocale === 'ko' ? 'ko' : 'en';
 const isKo = locale === 'ko';
-const is404 = Astro.locals.starlightRoute.id === '404' || Astro.locals.starlightRoute.entry?.id === '404';
+const is404 = /(^|\/)404$/.test(Astro.locals.starlightRoute.id ?? '') || /(^|\/)404$/.test(Astro.locals.starlightRoute.entry?.id ?? '');
 const path = Astro.url.pathname;
-const enPath = isKo ? path.replace(/^\/ko(?=\/|$)/, '') || '/' : path;
-const koPath = isKo ? path : `/ko${path === '/' ? '/' : path}`;
+const enPath = is404 ? '/' : isKo ? path.replace(/^\/ko(?=\/|$)/, '') || '/' : path;
+const koPath = is404 ? '/ko/' : isKo ? path : `/ko${path === '/' ? '/' : path}`;
 ---
 
 <Default {...Astro.props}><slot /></Default>
@@ -17,12 +17,10 @@ const koPath = isKo ? path : `/ko${path === '/' ? '/' : path}`;
     <span>{t(locale, 'footerOpenSource')} ({t(locale, 'licence')})</span>
     <span>{t(locale, 'footerNoTracking')}</span>
     <a href={REPO_URL}>{t(locale, 'footerGithub')}</a>
-    {!is404 && (
-      <nav aria-label={t(locale, 'langNav')}>
-        <a href={enPath} lang="en" aria-current={isKo ? undefined : 'true'}>English</a>
-        <a href={koPath} lang="ko" aria-current={isKo ? 'true' : undefined}>한국어</a>
-      </nav>
-    )}
+    <nav aria-label={t(locale, 'langNav')}>
+      <a href={enPath} lang="en" aria-current={!is404 && !isKo ? 'true' : undefined}>English</a>
+      <a href={koPath} lang="ko" aria-current={!is404 && isKo ? 'true' : undefined}>한국어</a>
+    </nav>
   </p>
   <p class="fonts">{t(locale, 'fonts')}</p>
 </div>

@@ -105,18 +105,12 @@
 .sl-markdown-content :is(h1, h2, h3, h4) {
   text-wrap: balance;
 }
-.sl-markdown-content .sl-anchor-link,
-.sl-markdown-content .sl-anchor-link svg {
-  opacity: 0.45;
+.sl-markdown-content .sl-anchor-link {
+  opacity: 0;
 }
-@media (min-width: 50rem) {
-  .sl-markdown-content .sl-anchor-link {
-    opacity: 0;
-  }
-  .sl-markdown-content :is(h2, h3, h4):hover .sl-anchor-link,
-  .sl-markdown-content .sl-anchor-link:focus-visible {
-    opacity: 1;
-  }
+.sl-markdown-content :is(h2, h3, h4):hover .sl-anchor-link,
+.sl-markdown-content .sl-anchor-link:focus-visible {
+  opacity: 1;
 }
 
 /* ---- Buttons ---- */
@@ -244,6 +238,10 @@ td kbd {
 kbd + kbd {
   margin-inline-start: 0.15em;
 }
+/* Starlight adds a top margin between sibling elements; keycaps sit on one line. */
+:root .sl-markdown-content :is(kbd, kbd + kbd) {
+  margin-top: 0;
+}
 
 /* ---- Tables ---- */
 .sl-markdown-content table {
@@ -257,11 +255,12 @@ kbd + kbd {
   background: var(--sl-color-gray-6);
   border-bottom: 1px solid var(--sl-color-gray-4);
 }
-@media (min-width: 40rem) {
-  .sl-markdown-content table {
-    width: 100%;
-    display: table;
-  }
+.sl-markdown-content table {
+  width: 100%;
+  display: table;
+}
+.sl-markdown-content :is(th, td) {
+  overflow-wrap: anywhere;
 }
 @media (max-width: 49.999rem) {
   .sl-markdown-content table {
@@ -288,6 +287,7 @@ kbd + kbd {
 }
 .downloads tr.is-yours > td:first-child {
   box-shadow: inset 3px 0 0 var(--sl-color-white);
+  padding-inline-start: 0.85rem;
 }
 
 /* ---- Callouts (<Aside>): neutral ---- */
@@ -306,7 +306,13 @@ kbd + kbd {
 /* ---- Chrome ---- */
 .site-title img {
   border-radius: 22%;
-  box-shadow: 0 0 0 1px var(--sl-color-gray-5);
+  box-shadow: 0 0 0 1px var(--sl-color-gray-4);
+}
+@media (pointer: coarse) {
+  .site-footer a {
+    display: inline-block;
+    padding-block: 0.7rem;
+  }
 }
 .site-title {
   color: var(--sl-color-white);
