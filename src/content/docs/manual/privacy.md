@@ -11,11 +11,11 @@ A few features do use the network. Each is opt-in, and each tells you where it c
 | --- | --- | --- |
 | [AI](/manual/ai/) | Only after you turn it on, add a provider and start a task | The providers you set up |
 | [Git backup](/manual/git-backup/) | Only after you connect a repository, when you press Sync | GitHub (`api.github.com`) |
-| AI web search | Only after you turn on **Let the AI search the web**, and you choose it for each message | Anthropic (with Claude), or the search server you set up |
-| [Sharing and pairing](/manual/sharing/) | Only after you add a relay and turn it on, when you pair, send, receive or edit together | The relay you added (a small server that only passes encrypted data) |
+| AI web search | Only after you turn on **Let the AI search the web**, and you choose it for a message, skill or task | Anthropic (with Claude), or the search server you set up |
+| [Sharing and pairing](/manual/sharing/) | Only after you add a relay and turn it on, when you pair, send, receive or edit together. With **Receive while the app is open** on, it stays connected while Postapad is open | The relay you added (a small server that only passes encrypted data) |
 | [A vault on a server](/manual/remote-vaults/) | Only after you join a server with an invite | The server you joined |
 | [Remote access](/manual/remote-access/) (desktop app) | Nothing listens until you turn it on. Then it listens on this computer, or where you choose | Your invited devices |
-| [Plugins](/manual/plugins/) | Never by themselves. A plugin can reach a website only if it lists it and you allowed it. The desktop app can also fetch a plugin from a link, after asking you | The websites you allowed |
+| [Plugins](/manual/plugins/) | Never by themselves. A plugin can reach a website only if it lists it and you allowed it. | The websites you allowed |
 | Video players | Off by default. A YouTube or Vimeo link gets a placeholder, and the player loads only when you click it | YouTube (privacy-enhanced mode) or Vimeo |
 | Update check (desktop app) | When you choose Help > Check for updates, or at start if you turned that on in Settings (off by default) | GitHub Releases |
 | App content updates (desktop app) | When that same check finds a newer version and you press Download | `postapad.isaack.dev` |

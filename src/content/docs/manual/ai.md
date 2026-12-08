@@ -34,7 +34,7 @@ Long notes are read in full. If one is too long for a model, you are told. The e
 
 Each task is a skill, which is a set of instructions the AI follows. Open **AI > AI skills...** to edit the built-in ones or add your own. Your edits are saved inside your vault, so they travel with it, and you can reset one to the built-in text.
 
-Three skills are built in beyond the basic tasks: **Kanban from this note**, **Find dates** and **Review to tasks**. Skills you edit or add also travel with your Git backup and with the MCP server. A skill that a sync moved to the trash, or that you removed, is listed under **Removed skills**, where you can **Restore** it. [Plugins](/manual/plugins/) can bring their own skills too. They show with the plugin's name, and **Copy to my skills** makes a copy you can edit.
+Built-in skills beyond the basic tasks include **Kanban from this note**, **Find dates** and **Review to tasks**. Skills you edit or add also travel with your Git backup and with the MCP server. A skill that a sync moved to the trash, or that you removed, is listed under **Removed skills**, where you can **Restore** it. [Plugins](/manual/plugins/) can bring their own skills too. They show with the plugin's name, and **Copy to my skills** makes a copy you can edit.
 
 ## Searching the web
 

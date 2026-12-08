@@ -69,6 +69,6 @@ You need a Linux server with Docker, a domain name that points at it, and ports 
 
 ### Connect Postapad to it
 
-Open **Settings > Sharing > Relays**, choose **Add**, paste the `wss://` address, press **Test**, and turn it on. The app reloads once. Then you can [pair a device](/manual/sharing/). Postapad has no relay of its own, so nothing connects until you add one.
+Open **Settings > Sharing**, paste the `wss://` address under **Relays**, press **Add relay**, and turn it on. Then press **Reload now**: the app reloads once, and saves what you have open first. Then you can [pair a device](/manual/sharing/). Postapad has no relay of its own, so nothing connects until you add one.
 
 By default anyone who knows a relay's address can use it, within rate limits. The kit explains how to switch on token mode so that only your devices can.

@@ -9,15 +9,15 @@ You need three things from whoever runs the server: its **address**, an **invite
 
 ## Connect
 
-1. Open the profile menu and choose **Connect to vault…**.
+1. In the web app, open the profile menu and choose **Connect to vault…**.
 2. Enter the **Server address**. Use the `https://` address of the server. Plain `http://` works only for a server on this computer.
 3. Compare the **fingerprint** the server shows with the one that came with your invite, then tick **I compared it and it is the same**. Or paste the fingerprint from your invite and let the app compare it for you. If they differ, stop. You are not talking to the server you were invited to.
 4. Enter the **Invite code** and a **Name of this device**. The server's member list shows that name.
 5. Press **Join**.
 
-The vault then shows up in the profile menu under **Vaults on your servers**. Choose it, then **Open**. **Back to my notes** takes you back to the notes on this device.
+The vault then shows up under **Vaults on your servers**, where you can press **Open**, and in the profile menu. To get back to the notes on this device, pick your own profile in the profile menu. If the connection to the server ends, a bar offers **Back to my notes**.
 
-To keep your notes private, the app only contacts a server it knew when the page loaded. After you join a new server, the app asks you to reload once. It saves what you have open first.
+To keep your notes private, the app only contacts a server it knew when the page loaded. When you enter the address of a new server, the app asks you to reload once before it contacts that server. It saves what you have open first, then brings you back to compare the fingerprint and join.
 
 ## What you can do
 

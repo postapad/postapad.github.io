@@ -22,13 +22,13 @@ Postapad comes with its own plugins built in: **Cat**, **Kanban**, **Gantt** and
 2. Choose **Install from file** and pick a `.postapad-plugin` file, or drop one on the window.
 3. The install window shows the plugin's name, publisher, version, size and signature, what it adds, and the permissions it asks for. Read it, then press **Allow and install**.
 
-If Postapad has not checked the plugin, the window says so. Allow it only if you trust where the file came from. A package whose signature does not match is refused. In the desktop app a plugin can also be fetched from a link. Postapad first asks you in a system dialog that names the address, downloads it without cookies or saved sign-ins, and then shows the same install window.
+If Postapad has not checked the plugin, the window says so. Allow it only if you trust where the file came from. A package whose signature does not match is refused.
 
 When a plugin is updated and asks for more permissions than before, it stays off until you approve the new ones.
 
 ## Permissions
 
-You see the list when you install, and you can change it later in **Settings > Plugins**. A plugin with no special permissions can still show a view or a command.
+You see the list when you install, and you can review it later in **Settings > Plugins**, or turn the plugin off or uninstall it. A plugin with no special permissions can still show a view or a command.
 
 | It can | What that means |
 | --- | --- |
@@ -39,6 +39,7 @@ You see the list when you install, and you can change it later in **Settings > P
 | Keep its own data on this device | Its own small store, 5 MiB by default |
 | Know when you are typing and which note is open | Never the text |
 | Send requests to your AI provider | Answers come back as suggestions that you accept or reject. The plugin never sees your keys. |
+| Read the history record's latest entry and add anchor records | Used by plugins that anchor your tamper-evident history |
 | Connect to the websites listed | Marked sensitive. Takes effect after the app reloads. |
 
 A plugin can be allowed to connect only to the websites it lists, and Postapad checks each request itself. Requests carry no cookies or sign-ins.

@@ -12,7 +12,7 @@ You can share notes in two ways: save them as a file and hand the file over your
 3. Leave **Include attachments** on if the files should come along.
 4. Under **How**, choose **File (.zip)** and press **Save file**.
 
-The zip holds the notes, their attachments and the labels the notes use. The notes inside are ordinary Markdown files, so anyone can open them with an unzip tool and a text editor. Postapad can import the file too. Importing never overwrites anything: notes you already have are skipped, and a note that differs from yours is kept as a copy (or skipped, if you prefer).
+The zip holds the notes, their attachments and the labels the notes use. The notes inside are ordinary Markdown files, so anyone can open them with an unzip tool and a text editor. Postapad can import the zip like any other import. Importing never overwrites anything: if a note has the same id as one you already have, you choose to keep both or skip it.
 
 ### An encrypted file
 
@@ -29,8 +29,8 @@ The file uses the open [age](https://age-encryption.org) format, so standard age
 Pairing lets two of your devices recognise each other. Once paired, you can send notes between them and [edit a note together](/manual/live/). Pairing is done once per device.
 
 1. Open **Settings** and go to **Sharing**.
-2. Under **Relays**, add the address of a relay you trust and turn it on. A relay is a small server that only helps two devices find each other. See [Run your own server and relay](/manual/self-hosting/). The app reloads once after you turn a relay on, and saves everything first.
-3. Under **Paired devices**, choose **Pair a device…** and pick a way:
+2. Under **Relays**, add the address of a relay you trust and turn it on. A relay is a small server that only helps two devices find each other. See [Run your own server and relay](/manual/self-hosting/). After you turn a relay on, press **Reload now**. The app reloads once, and saves everything first.
+3. In the **Paired devices** section just below, choose **Pair a device…** and pick a way:
    - **Show a code** on one device and **Enter a code** on the other. The code works once.
    - **Show a QR code** on one device and **Scan a QR code** on the other.
    - **Swap codes face to face**. Each device shows a code and scans the other's. This needs no network and no relay.
@@ -38,7 +38,7 @@ Pairing lets two of your devices recognise each other. Once paired, you can send
 
 A device only gets its keys when you pair the first one. Nothing is created or contacted before that. You can rename or remove a paired device at any time.
 
-Scanning uses the camera, and only while you scan. The browser asks for permission, and the desktop app asks too. Postapad never records, and never uses the microphone.
+Scanning uses the camera, and only while you scan. The camera is only requested when you scan, and your browser or operating system asks for permission. Postapad never records, and never uses the microphone.
 
 ## Send notes to a paired device
 

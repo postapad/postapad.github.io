@@ -28,7 +28,7 @@ Plugins that read other formats can show up in the same menu. See [Plugins](/man
 
 **File > Import from > Flagmark review** reads a review file you exported from Flagmark and keeps its text exactly as it was. If you import a review of the same PDF again, you can choose to update the note you already have or keep both. Nothing is replaced unless you pick update, and the old text stays in the note's history.
 
-**File > Export to > Flagmark review** saves the open note back as a plain review file. **Open Flagmark** takes you to the site.
+**File > Export to > Flagmark review** saves the open note back as a plain review file. **File > Import from > Open Flagmark** takes you to the site.
 
 ## Export to other apps
 
