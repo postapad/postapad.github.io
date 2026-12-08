@@ -22,9 +22,11 @@ A few features do use the network. Each is opt-in, and each tells you where it c
 
 ## Good to know
 
+- **Sharing as a file or as QR codes uses no network.** Nothing connects, and you hand the file or show the codes yourself. A file can be locked for your paired devices only. Then it opens on those devices without a passphrase, and not even the sender can open it again.
 - **Sharing is end-to-end encrypted.** Notes you send to a paired device or edit together are encrypted on your device. A relay passes encrypted bytes and cannot read them. It can see roughly when devices connect and how much they send.
 - **A server you run or join** keeps the notes as plain files on that machine, so whoever runs it can read them. Devices sign in with their own keys, and a device checks the server's fingerprint.
-- **Plugins** run in a locked box with no network of their own and no access to your storage. They can do only what you approve.
+- **Plugins** run in a locked box with no network of their own and no access to your storage. They can do only what you approve. A browser cannot close every way out, though, so a plugin that can read your notes could still pass what it reads on. Allow that only for plugins whose maker you trust, and know that "Not verified" plugins run as trusted code.
+- **A relay that asks for an access token** gets it only in the first message on the connection. The token stays on this device and is not part of your exported settings.
 - **Reminders** are shown by the app on your device. Nothing is sent to a server.
 
 - **Link previews** are off by default and fetch nothing. They show the link text and the website's name.

@@ -19,6 +19,8 @@ The other device gets an invitation while it is listening for shares. That means
 
 Your own note file only changes on your device. The people you share with see your changes as you type.
 
+If the two devices cannot reach each other directly, Postapad asks whether to continue through the relay. The question appears beside the note, not in the Receive window, so it does not cover the **Join** button. The relay only passes encrypted bytes along.
+
 ## Taking turns and blocking edits
 
 - As the owner you can turn on **Block others' edits** at any time. People who can only read are told why.

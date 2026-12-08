@@ -9,6 +9,12 @@ description: Fixes for common problems, and where to report a bug or ask a quest
 
 **Postapad says storage is full, and my notes are read-only.** Your notes are safe. Free some space on your device and reload the page.
 
+**A received share only partly arrived.** If storage was full, the share stays in **Received**. Free some space and press **Retry**. It stores only what is missing. Shares that never fully arrived are listed under **Unfinished transfers**, where you can discard them. See [Sharing notes and pairing devices](/manual/sharing/).
+
+**Pairing says the relay is busy or needs an access token.** Wait a minute and try again, or type the relay's token next to it in **Settings > Sharing**. See [Sharing notes and pairing devices](/manual/sharing/).
+
+**A share file says it was locked for another device.** It was made for specific paired devices and opens only on those. The sender must make a new file, with a passphrase or for your device.
+
 **It asks me to close other Postapad tabs.** An update of the stored data is waiting for the other tabs. Close them and it continues.
 
 **I see a note named "Recovered".** If a page closed before a save finished, Postapad recovers the text the next time it starts. When the saved note had changed in the meantime, the recovered text is kept as a new note so nothing is lost. Compare the two, then delete the one you don't need.

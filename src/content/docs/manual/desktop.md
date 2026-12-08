@@ -63,8 +63,8 @@ A file inside your vault opens that note. A file from anywhere else is offered a
 
 ## Other things the desktop app does
 
-- **Remote access.** You can let your other devices open the vault you have open. It is off until you turn it on in **Settings > Remote access**. See [Remote access from the desktop app](/manual/remote-access/).
-- **Pairing with a QR code.** The app can use your camera to scan a pairing code. It asks only when you scan, never records, and never uses the microphone. See [Sharing notes and pairing devices](/manual/sharing/).
+- **Remote access.** You can let your other devices open the vault you have open. It is off until you turn it on in **Settings > Remote access**. It can also be reached through the relay of your paired devices, with no network address. See [Remote access from the desktop app](/manual/remote-access/).
+- **Sharing relay and QR codes.** The app can connect to a relay you set up, and use your camera to scan a pairing code or notes shown as QR codes. It asks only when you scan, never records, and never uses the microphone. See [Sharing notes and pairing devices](/manual/sharing/).
 - **Safe mode.** Start the app with `--safe-mode` on the command line to keep every plugin off until you choose **Restart normally**. See [Plugins](/manual/plugins/).
 
 ## Updates

@@ -41,12 +41,28 @@ Turn on **Tamper-evident history** in Settings if you want to be able to check l
 - **Copy receipt** copies a short fingerprint of the newest entry. Keep it somewhere outside this device, such as a message to yourself, an e-mail or a printout. Later, paste your receipts into **Check against receipts**, one per line, and the check also tells you whether the history was changed or cut off after each one.
 - With a connected [GitHub backup](/manual/git-backup/), the check also compares against the earlier fingerprints saved there. In a vault folder on the desktop app, it checks the record of every device.
 
+### What the check says
+
+The check only says **No sign of tampering** when it also compared your history with something kept outside this device: a receipt you pasted, or the fingerprints saved in your connected GitHub repository. If it compared only against this device, it says **Consistent, but only checked against this device** and reminds you to copy a receipt and keep it elsewhere. Someone with full access to the device could have rewritten both. If nothing has been recorded yet, it says so instead of reporting a pass.
+
+What the check looks for:
+
+- A break in the chain of entries, and a record that stops in the middle of an entry.
+- A snapshot whose text differs from what was recorded, or that was recorded but is gone without a removal being recorded.
+- A snapshot that is stored but was never recorded, for example one added from outside Postapad.
+- A snapshot that was edited while recording was off.
+- A receipt that does not match, or points past the end of the record because the end was cut off.
+- A receipt that names a record that is not here any more, because its file was deleted or never arrived.
+- A connected repository that could not be read, so the saved fingerprints were not compared. The check tells you this rather than ignoring it.
+
+Text you typed since the last snapshot is shown as changes since the last snapshot, which is normal and not tampering.
+
 What the check can and cannot prove, as the app says it too:
 
 - It shows whether the recorded history was edited, reordered or shortened after it was recorded, as far as a receipt or a copy kept elsewhere can tell.
 - It shows that the history is unchanged, not who wrote it. Snapshots that existed when you turned it on are marked as recorded late, and the record proves nothing about them before that moment.
 - The times come from this device's clock and prove nothing. Only the order of entries counts.
-- Without a receipt kept outside this device, someone with full access to the device could rewrite the whole record, and the check would still pass. So copy a receipt now and then.
+- Without a receipt kept outside this device, someone with full access to the device could rewrite the whole record, or cut off its end, and the check would still pass. So copy a receipt now and then.
 - It covers snapshots, not every keystroke. Text typed since the last snapshot is shown as changes since the last snapshot, not as tampering.
 
 Everything stays on the device unless you connect a Git backup. Nothing is sent anywhere by the check.

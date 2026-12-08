@@ -11,7 +11,7 @@ You need three things from whoever runs the server: its **address**, an **invite
 
 1. In the web app, open the profile menu and choose **Connect to vault…**.
 2. Enter the **Server address**. Use the `https://` address of the server. Plain `http://` works only for a server on this computer.
-3. Compare the **fingerprint** the server shows with the one that came with your invite, then tick **I compared it and it is the same**. Or paste the fingerprint from your invite and let the app compare it for you. If they differ, stop. You are not talking to the server you were invited to.
+3. Compare the **fingerprint** the server shows with the one that came with your invite, then tick **I compared it and it is the same**. Or paste the fingerprint from your invite and let the app compare it for you. If they differ, stop. You are not talking to the server you were invited to. The fingerprint you compared is the one the app trusts from then on. It does not ask the server for it a second time.
 4. Enter the **Invite code** and a **Name of this device**. The server's member list shows that name.
 5. Press **Join**.
 
@@ -25,11 +25,23 @@ Each person has a role per vault. The owner can do everything, an editor can rea
 
 If the server cannot be reached, a bar tells you that editing is paused and that what you see may be out of date, and it keeps trying. Press **Try now** to try again at once.
 
-A code works once, and a server only accepts a new device that has one. A device is recognised by its own key, not by a password.
+If the connection drops before the server answers, the invite may already have been used. Look in the vault menu, and if the vault is not there, ask for a new invite. A code works once, and a server only accepts a new device that has one. A device is recognised by its own key, not by a password.
+
+Text you have typed but not saved yet is kept apart for every server vault, so text from one vault is never offered to another. A request that gets no answer ends as "not sure it was saved" instead of hanging.
+
+### Blocked notes
+
+An owner can switch on **Block others' edits** for a note. Then only owners can change it. Everyone else sees that editing is switched off by the owner, and can still read the note live.
+
+Actions on a group follow the same rule. If a group, or any group below it, holds a blocked note, someone who is not an owner cannot rename or trash that group. The whole action is refused, and nothing is skipped or half done.
 
 ## Forget a vault
 
 **Forget on this device…** removes the vault from this device only. Nothing is deleted on the server. If the server no longer knows your device, or you were removed, the app tells you, and you can ask for a new invite.
+
+## Which websites can connect to a server
+
+A server answers web pages only from the Postapad app, so other websites cannot probe it. This does not stop members or change who may join: their keys still decide everything. If you run a server and serve your own copy of the web app, see [Run your own server and relay](/manual/self-hosting/).
 
 ## What goes over the network
 

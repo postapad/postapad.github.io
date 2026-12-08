@@ -5,11 +5,11 @@ description: Add views, commands, importers and AI skills. Each plugin runs in a
 
 Plugins add things to Postapad: a new view, a command, an importer or exporter, a small panel, or AI skills. They are optional. With none installed, nothing changes.
 
-Each plugin runs in a locked box, called a sandbox. It cannot touch your notes, your storage or the network by itself. It can only do what you approve when you install it. For a list of the plugins the project publishes, see the [plugin index](/manual/plugins-index/).
+Each plugin runs in a locked box, called a sandbox. It cannot touch your notes, your storage or the network by itself. It can only do what you approve when you install it. The box is not a perfect wall, though: read [A plugin that reads your notes can pass them on](#a-plugin-that-reads-your-notes-can-pass-them-on) before you allow one. For a list of the plugins the project publishes, see the [plugin index](/manual/plugins-index/).
 
 ## Built-in plugins
 
-Postapad comes with its own plugins built in: **Cat**, **Kanban**, **Gantt** and **Stickies**. They are checked when the app is built, work offline and appear in your plugin list. You turn on the ones you want. Anything you turn off or remove stays that way.
+Postapad comes with its own plugins built in: **Cat**, **Kanban**, **Gantt** and **Stickies**. They are checked when the app is built, work offline and appear in your plugin list. You turn on the ones you want. Anything you turn off or remove stays that way. A build of Postapad that does not include them yet shows an empty plugin list, and everything else works the same. You can still install plugins from a file.
 
 - **Cat** lives in a small strip under the note list. It naps, plays, eats, likes to be petted and notices when you are typing. Its size and look are in the paw menu in the strip. The old Fun section in Settings is gone.
 - **Kanban** shows a board of columns made from labels, checkboxes or a note property.
@@ -22,9 +22,32 @@ Postapad comes with its own plugins built in: **Cat**, **Kanban**, **Gantt** and
 2. Choose **Install from file** and pick a `.postapad-plugin` file, or drop one on the window.
 3. The install window shows the plugin's name, publisher, version, size and signature, what it adds, and the permissions it asks for. Read it, then press **Allow and install**.
 
-If Postapad has not checked the plugin, the window says so. Allow it only if you trust where the file came from. A package whose signature does not match is refused.
+The **Signature** line is one of three things:
+
+- **Signed by Postapad.** A plugin the project signed.
+- **Signed, publisher not verified.** The file has a valid signature, but Postapad cannot tell who the publisher really is. The signature only proves that the file was not changed, and that an update comes from the same key.
+- **Not verified.** There is no signature.
+
+For both of the last two, the window says that Postapad has not checked the plugin and that it runs as trusted code on this device. Allow it only if you trust who made it and where the file came from. In the desktop app, you can also install from a link. Postapad first names the address in a system dialog and downloads the file only if you agree. It then shows the same install window, and nothing is installed until you allow it.
+
+A package whose signature does not match is refused. A name that Postapad keeps for its own plugins (such as `cat` or `kanban`) installs only with Postapad's signature.
 
 When a plugin is updated and asks for more permissions than before, it stays off until you approve the new ones.
+
+### Updating, older versions and replacing
+
+An update has to come from the same signing key as the copy you have. The whole key is compared, not a short form. A plugin with the same name from a different publisher is refused: uninstall the first one if you really want to replace it. An unsigned plugin can replace an unsigned one, after you confirm.
+
+Two boxes in the install window need your tick before you can go on:
+
+- **Install the older version anyway.** Shown when the file is older than the one you have.
+- **Delete it and install.** Shown when a plugin of the same name from another publisher was uninstalled earlier and left saved data here. The new plugin cannot take that data over, so it has to be deleted first. Your notes are never touched, and nothing is deleted unless you tick the box.
+
+## A plugin that reads your notes can pass them on
+
+A plugin has no network of its own, and Postapad checks every request it makes. But a browser cannot close every way out. Postapad takes several steps to close the ones it can, and they are best effort, not a guarantee. A plugin that can read your notes could still send what it reads somewhere.
+
+So the rule is simple. A plugin with **Read the full text of your notes** or **Read the titles, tasks and labels of all your notes** can leak what it reads. For a plugin that Postapad did not sign, the install window says this out loud. Allow such a plugin only if you would trust its maker with those notes. A plugin without those permissions sees no note data.
 
 ## Permissions
 
@@ -42,6 +65,8 @@ You see the list when you install, and you can review it later in **Settings > P
 | Read the history record's latest entry and add anchor records | Used by plugins that anchor your tamper-evident history |
 | Connect to the websites listed | Marked sensitive. Takes effect after the app reloads. |
 
+If a plugin adds an exporter, it needs the permission to read the full text of your notes. Each time you export, Postapad asks which notes to give it, and it receives those notes and nothing else. Choose only notes you are willing to trust it with.
+
 A plugin can be allowed to connect only to the websites it lists, and Postapad checks each request itself. Requests carry no cookies or sign-ins.
 
 ## Manage plugins
@@ -51,6 +76,8 @@ A plugin can be allowed to connect only to the websites it lists, and Postapad c
 Uninstalling keeps the plugin's data. It is removed only when you choose **Remove plugin data**. Plugin code is stored on each device and is not part of your vault, so a synced vault never carries code to another device. A plugin's own data, such as a board layout, is kept inside the vault's `.postapad` folder in the desktop app.
 
 If a plugin stops answering, the view says so and offers **Restart** or **Disable**.
+
+While a plugin view has the keyboard, shortcuts it does not use, such as ones with Ctrl or Alt, still work in the app. Plain typing is never passed on, and a forwarded key never runs a command that changes your notes or accepts a suggestion.
 
 ## Importers, exporters and AI skills from plugins
 

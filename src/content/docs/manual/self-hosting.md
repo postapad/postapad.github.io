@@ -18,13 +18,23 @@ The server runs in Docker with HTTPS. Devices sign in with their own keys, with 
 2. Initialise it once. This creates the server's keys and prints its **fingerprint**. Keep it, because devices check it when they first connect.
 
    ```sh
-   docker compose run --rm server serve init --bind 0.0.0.0:8787 --public-url https://postapad.example.com
+   docker compose run --rm server serve init --bind 0.0.0.0:8787 --public-url https://postapad.example.com --trusted-proxy 172.29.80.0/24
    ```
+
+   `--trusted-proxy` names the address range of Caddy, the fixed subnet in the kit's `compose.yaml`. With it, the server tells your people apart by their own addresses. Without it, the server sees everyone as Caddy, and one noisy device could lock out everybody. If you change the subnet in `compose.yaml`, change it here too.
 
 3. Start it with `docker compose up -d`.
 4. Check it: `https://postapad.example.com/v1/info` should answer with the same fingerprint.
 
-For a private setup, a Tailscale variant is included. Then only devices on your tailnet can reach the server.
+For a private setup, a Tailscale variant is included. Then only devices on your tailnet can reach the server. Initialise it with `--trusted-proxy 127.0.0.1` as the kit shows. That is right only there, because the server shares Tailscale's network and only Tailscale can reach it. Do not copy it to a setup where other programs on the machine can connect to the server.
+
+### Which websites can connect
+
+The server answers web pages only from the Postapad app: the desktop app and the hosted web app. Other websites cannot read `/v1/info` or open a connection, so they cannot probe your server. Phones and computers using Postapad are not affected, and members are not affected either, because their keys decide who gets in. If you serve your own copy of the web app, add its address to `allowed_origins` in `server.toml`. The list you write replaces the default one.
+
+### Blocked notes
+
+An owner can block a note so that only owners can change it. Someone who is not an owner also cannot rename or trash a group that holds a blocked note, or has one below it. See [Opening a vault on a server](/manual/remote-vaults/).
 
 ### Invite people
 
@@ -41,6 +51,8 @@ The command prints a code once, with the server address and fingerprint. Send al
 Everything is in the `data` volume: your vaults as plain Markdown folders, the server's private keys, the member list and `server.toml`. Back up the whole volume and keep the backup private, because it contains the keys. Update with `docker compose pull` and `docker compose up -d`.
 
 The server never logs note text, keys, invite codes or client addresses. Whoever has access to the machine can read the vaults, so choose a machine you trust.
+
+If everyone gets "Too many attempts" together, the server probably sees all devices as one address. Check that `trusted_proxies` in `server.toml` is set as in the steps above, then restart the server. A single device that tries too many invite codes is held back for an hour, and `limits.invite_attempts_per_hour` raises that.
 
 ## The relay
 
@@ -71,4 +83,18 @@ You need a Linux server with Docker, a domain name that points at it, and ports 
 
 Open **Settings > Sharing**, paste the `wss://` address under **Relays**, press **Add relay**, and turn it on. Then press **Reload now**: the app reloads once, and saves what you have open first. Then you can [pair a device](/manual/sharing/). Postapad has no relay of its own, so nothing connects until you add one.
 
-By default anyone who knows a relay's address can use it, within rate limits. The kit explains how to switch on token mode so that only your devices can.
+By default anyone who knows a relay's address can use it, within rate limits.
+
+### Access tokens
+
+To let only your own devices use a relay, switch on token mode. The relay then keeps only a hash of each token it accepts. In Postapad, type the token next to the relay in **Settings > Sharing** and press **Save token**. It stays on that device, is not part of exported settings and is sent only in the first message on the connection, never in the address. Token mode keeps strangers out. It does not change what the relay can see. The kit shows the steps for Cloudflare and Docker.
+
+### Good to know about a relay
+
+- **Limits.** One address can hold only so many connections, pairing codes, joins and rooms, and a connection has a message rate. The defaults are in the kit's README and you can change them. Past a limit, Postapad says the relay is busy and suggests trying again in a minute. Everyday use stays far below them.
+- **Which websites can use it.** On Cloudflare, set `RELAY_ALLOWED_ORIGINS` (the Docker relay has `allowed_origins`) so other websites cannot make their visitors use your quota. The desktop app sends no origin and is not affected. This is not a password. Use token mode for that.
+- **Behind a proxy.** Name the header that carries the client address (`client_ip_header`) only when clients cannot reach the relay around the proxy. Otherwise per-address limits would trust a header anyone can send.
+- **Restarts.** The relay keeps rooms in memory. A restart drops open pairings, and devices reconnect on their own. On Cloudflare, who holds which seat is saved a few seconds after a change, so a restart can lose the last few seconds of it.
+- **Cloudflare's free plan** has its own request limits. A very busy relay can reach them and stop answering until they reset.
+- **The forwarder** is off by default. When the operator turns it on, it passes encrypted data along when no direct connection is possible, up to 64 MiB per room per day. Postapad asks once per session before it uses it.
+
