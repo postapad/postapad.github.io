@@ -7,9 +7,9 @@ Plugins add things to Postapad: a new view, a command, an importer or exporter, 
 
 Each plugin runs in a locked box, called a sandbox. It cannot touch your notes, your storage or the network by itself. It can only do what you approve when you install it. The box is not a perfect wall, though: read [A plugin that reads your notes can pass them on](#a-plugin-that-reads-your-notes-can-pass-them-on) before you allow one. For a list of the plugins the project publishes, see the [plugin index](/manual/plugins-index/).
 
-## Built-in plugins
+## Postapad's own plugins
 
-Postapad comes with its own plugins built in: **Cat**, **Kanban**, **Gantt** and **Stickies**. They are checked when the app is built, work offline and appear in your plugin list. You turn on the ones you want. Anything you turn off or remove stays that way. A build of Postapad that does not include them yet shows an empty plugin list, and everything else works the same. You can still install plugins from a file.
+Postapad has four plugins of its own: **Cat**, **Kanban**, **Gantt** and **Stickies**. They will come built into the app once signed plugin packages are ready. Then they are checked when the app is built, work offline and appear in your plugin list, you turn on the ones you want, and anything you turn off or remove stays that way. Until then the app's plugin list starts empty and the cat is away; everything else works the same, and you can still install plugins from a file.
 
 - **Cat** lives in a small strip under the note list. It naps, plays, eats, likes to be petted and notices when you are typing. Its size and look are in the paw menu in the strip. The old Fun section in Settings is gone.
 - **Kanban** shows a board of columns made from labels, checkboxes or a note property.
