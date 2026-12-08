@@ -20,9 +20,9 @@
       ],
       "net": [],
       "file": "cat-0.1.0.postapad-plugin",
-      "size": 31066,
-      "sha256": "sha256-zPRiHhR9EqRmP4BWXFotmQRiWjEZavYEYvEw/a1Z2lI=",
-      "signed": false
+      "size": 31325,
+      "sha256": "sha256-gv5r4DYjeLEG6s225dsyEoPGej4hwpuwN9WEIYLD1is=",
+      "signed": true
     },
     {
       "id": "gantt",
@@ -44,9 +44,9 @@
       ],
       "net": [],
       "file": "gantt-0.1.0.postapad-plugin",
-      "size": 13610,
-      "sha256": "sha256-Zh+HwAXgb6aMF04+195IEj8i5O02vk+je/AHTrPxCD4=",
-      "signed": false
+      "size": 13867,
+      "sha256": "sha256-fE/1Hyq/WnnyDxNG0JIDON9/esTAoYXSb3AC082QdC0=",
+      "signed": true
     },
     {
       "id": "hello-sample",
@@ -64,9 +64,9 @@
       "permissions": [],
       "net": [],
       "file": "hello-sample-0.1.0.postapad-plugin",
-      "size": 2868,
-      "sha256": "sha256-olE/iq146a/9psbaoAAtsmfWu9PaJM67s7c2/U4N2eU=",
-      "signed": false
+      "size": 3129,
+      "sha256": "sha256-Xb6xyNKFxjufpU6sFSWO4NNazg6Zs9aarheOPO8eLmI=",
+      "signed": true
     },
     {
       "id": "kanban",
@@ -88,9 +88,9 @@
       ],
       "net": [],
       "file": "kanban-1.0.0.postapad-plugin",
-      "size": 18865,
-      "sha256": "sha256-7N2zfGh/UWflxqA4LKT2nTlrgog7/rGtq63ArfxWhAk=",
-      "signed": false
+      "size": 19124,
+      "sha256": "sha256-BibfKHyWmio2dXDwxO4ay+UkssNluUolWh9doNNFWXQ=",
+      "signed": true
     },
     {
       "id": "stickies",
@@ -113,9 +113,9 @@
       ],
       "net": [],
       "file": "stickies-0.1.0.postapad-plugin",
-      "size": 11308,
-      "sha256": "sha256-x+3ecInyDOYtPkye8MXknCO0nCTW2uZLa2ersaxXets=",
-      "signed": false
+      "size": 11567,
+      "sha256": "sha256-8QFZClTFWaJkF/rluCJCLmeZUQ/76UGQ0leuQYIquoQ=",
+      "signed": true
     }
   ]
 }

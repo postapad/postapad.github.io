@@ -9,7 +9,7 @@ Each plugin runs in a locked box, called a sandbox. It cannot touch your notes, 
 
 ## Postapad's own plugins
 
-Postapad has four plugins of its own: **Cat**, **Kanban**, **Gantt** and **Stickies**. They will come built into the app once signed plugin packages are ready. Then they are checked when the app is built, work offline and appear in your plugin list, you turn on the ones you want, and anything you turn off or remove stays that way. Until then the app's plugin list starts empty and the cat is away; everything else works the same, and you can still install plugins from a file.
+Postapad has four plugins of its own: **Cat**, **Kanban**, **Gantt** and **Stickies**. They come built into the app, signed by Postapad. They are checked when the app is built, work offline and are already in your plugin list, turned off. Turn on the ones you want in **Settings > Plugins**; anything you turn off or remove stays that way.
 
 - **Cat** lives in a small strip under the note list. It naps, plays, eats, likes to be petted and notices when you are typing. Its size and look are in the paw menu in the strip. The old Fun section in Settings is gone.
 - **Kanban** shows a board of columns made from labels, checkboxes or a note property.

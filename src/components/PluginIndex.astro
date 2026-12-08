@@ -16,7 +16,7 @@ const permissionText: Record<string, { en: string; ko: string }> = {
   'ledger.head': { en: "Read the history record's latest entry and add anchor records", ko: '기록 장부의 최신 항목 읽기, 앵커 기록 추가' },
   net: { en: 'Connect to listed websites', ko: '목록의 웹사이트에 연결하기' },
 };
-// Plugins that will ship inside the app once signed packages are ready.
+// Plugins that ship inside the app.
 const bundled = new Set(['cat', 'kanban', 'gantt', 'stickies']);
 
 const t = (en: string, ko: string) => (lang === 'ko' ? ko : en);
@@ -41,7 +41,7 @@ const kb = (n: number) => `${Math.max(1, Math.round(n / 1024))} KB`;
           <strong>{p.name[lang]}</strong>
           <br />
           <code>{p.id}</code>
-          {bundled.has(p.id) && <><br />{t('To be built into the app', '앱에 내장 예정')}</>}
+          {bundled.has(p.id) && <><br />{t('Built into the app', '앱에 내장')}</>}
         </td>
         <td>{p.description[lang]}</td>
         <td>
