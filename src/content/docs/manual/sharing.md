@@ -29,7 +29,7 @@ The file uses the open [age](https://age-encryption.org) format, so standard age
 Choose **Encrypted file for paired devices only** if the file should open without anyone typing a passphrase. Under **Only these devices can open it**, tick the paired devices. Postapad on those devices opens the file with its own key.
 
 :::caution[You cannot reopen it yourself]
-A file locked for other devices opens only on those devices. Your own device cannot open it again, and neither can anyone else. If you want a copy for yourself, save a second file, or share it another way.
+A file locked for other devices opens only on those devices. Your own device cannot open it again, and neither can anyone else. If you want a copy for yourself, save a second file as a plain zip or with a passphrase. Removing a paired device later does not stop it from opening a file that was already locked for it.
 :::
 
 ## Share as QR codes
@@ -37,6 +37,7 @@ A file locked for other devices opens only on those devices. Your own device can
 For a few notes, you can pass them without any file or relay. In **File > Share notes…**, choose **Show as QR codes (another device scans them)**. Postapad shows an animated QR code. On the other device, choose **File > Scan QR codes…** (or **Scan QR codes** in the Receive window) and point its camera at the screen.
 
 - Without a lock, anyone whose camera can see the codes can read the notes. Tick **Lock for paired devices** if others might see the screen. Then only the devices you pick can open them.
+- Attachments are left out of QR codes unless you tick **Include attachments** again.
 - QR codes suit a few notes. A large share can take minutes to scan, and one that is too large is refused with a message to send it as a file or to a paired device.
 - If the scan does not match its checksum, start again from the beginning.
 
@@ -54,7 +55,7 @@ A share file you saved, plain or encrypted, opens from the Receive window. Choos
 Pairing lets two of your devices recognise each other. Once paired, you can send notes between them and [edit a note together](/manual/live/). Pairing is done once per device.
 
 1. Open **Settings** and go to **Sharing**.
-2. Under **Relays**, add the address of a relay you trust and turn it on. A relay is a small server that only helps two devices find each other. See [Run your own server and relay](/manual/self-hosting/). After you turn a relay on, press **Reload now**. The app reloads once, and saves everything first.
+2. Unless you swap codes face to face, which needs no relay, go to **Relays** and add the address of a relay you trust and turn it on. A relay is a small server that only helps two devices find each other. See [Run your own server and relay](/manual/self-hosting/). After you turn a relay on, press **Reload now**. The app reloads once, and saves everything first.
 3. In the **Paired devices** section just below, choose **Pair a device…** and pick a way:
    - **Show a code** on one device and **Enter a code** on the other. The code works once.
    - **Show a QR code** on one device and **Scan a QR code** on the other.
@@ -71,7 +72,7 @@ Some relays only accept devices that give an access token. In **Settings > Shari
 
 - **The relay is busy.** The relay is busy right now, or it has already given this device as many codes as it allows. Wait a minute and try again. A code that turns out to be taken is replaced by a new one automatically.
 - **The relay in a QR code is not one you use yet.** A QR code can name a relay that is not in your list. Postapad never trusts that on its own. It asks whether to add the relay and turn it on, reloads once, and then you scan the code again.
-- **A different device with a name you already paired.** If a device that says it is "Laptop" has a different key from the "Laptop" you paired before, a prompt shows both fingerprints and changes nothing. Press **Keep the paired device** to stay with the old one, or **Replace it with the new device** only if you are sure the old device is gone.
+- **A different device with a name you already paired.** If a device that says it is "Laptop" has a different key from the "Laptop" you paired before, a prompt shows both fingerprints and changes nothing. Compare the two fingerprints with the devices in front of you. Press **Keep the paired device** to stay with the old one, or **Replace it with the new device** only if you are sure the old device is gone and the new one is really yours.
 - **A wrong code.** One code is one guess. If the code does not match, nothing is paired on either side. Start again with a new code.
 
 Scanning uses the camera, and only while you scan. The camera is only requested when you scan, and your browser or operating system asks for permission. Postapad never records, and never uses the microphone. The desktop app can scan too, and it can connect to a relay you set up.
@@ -97,6 +98,6 @@ The other device needs Postapad open. It either has **File > Receive from device
 
 ## What goes over the network
 
-By default, nothing. Postapad has no relay of its own. A connection to a relay happens only after you add one and turn it on, and only when you pair, send or receive. The app tells you the relay's name and asks before it connects.
+By default, nothing. Postapad has no relay of its own. A connection to a relay happens only after you add one and turn it on, and only when you pair, send or receive, or while **Receive while the app is open** is on. The app tells you the relay's name and asks before it connects.
 
 A relay can see roughly when devices connect and how much they send. It cannot see note text, titles, attachments, passphrases or keys. The relay kit's README lists exactly what it sees. Sending to a device on the same network may skip the relay entirely, and sharing as QR codes or as a file uses no relay at all.

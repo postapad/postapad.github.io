@@ -21,7 +21,7 @@ description: Docker나 Cloudflare로 팀용 Postapad 서버나 페어링용 릴�
    docker compose run --rm server serve init --bind 0.0.0.0:8787 --public-url https://postapad.example.com --trusted-proxy 172.29.80.0/24
    ```
 
-   `--trusted-proxy`는 Caddy의 주소 범위, 즉 키트의 `compose.yaml`에 고정해 둔 서브넷입니다. 이 값이 있으면 서버가 사람들을 각자의 주소로 구분합니다. 없으면 서버에는 모두가 Caddy로 보여서, 시끄러운 기기 하나 때문에 모두가 막힐 수 있습니다. `compose.yaml`의 서브넷을 바꿨다면 여기서도 바꾸세요.
+   `--trusted-proxy`는 Caddy의 주소 범위, 즉 키트의 `compose.yaml`에 고정해 둔 서브넷입니다. 이 값이 있으면 서버가 사람들을 각자의 주소로 구분합니다. 없으면 서버에는 모두가 Caddy로 보여서, 요청을 지나치게 많이 보내는 기기 하나 때문에 모두가 막힐 수 있습니다. `compose.yaml`의 서브넷을 바꿨다면 여기서도 바꾸세요.
 
 3. `docker compose up -d`로 시작합니다.
 4. 확인합니다. `https://postapad.example.com/v1/info`가 같은 지문으로 답해야 합니다.
@@ -30,11 +30,11 @@ description: Docker나 Cloudflare로 팀용 Postapad 서버나 페어링용 릴�
 
 ### 접속할 수 있는 웹사이트
 
-서버는 Postapad 앱, 즉 데스크톱 앱과 웹 앱의 웹 페이지만 받아 줍니다. 다른 웹사이트는 `/v1/info`를 읽거나 연결을 열 수 없으므로 서버를 살펴볼 수 없습니다. Postapad를 쓰는 휴대폰과 컴퓨터, 그리고 구성원은 영향을 받지 않습니다. 누가 들어올 수 있는지는 각자의 키가 정하기 때문입니다. 웹 앱을 직접 올려 쓴다면 그 주소를 `server.toml`의 `allowed_origins`에 추가하세요. 직접 적은 목록이 기본 목록을 대신합니다.
+서버는 Postapad 앱, 즉 데스크톱 앱과 Postapad가 제공하는 웹 앱에서 오는 웹 페이지만 받아 줍니다. 다른 웹사이트는 `/v1/info`를 읽거나 연결을 열 수 없으므로 서버를 살펴볼 수 없습니다. Postapad를 쓰는 휴대폰과 컴퓨터, 그리고 구성원은 영향을 받지 않습니다. 누가 들어올 수 있는지는 각자의 키가 정하기 때문입니다. 웹 앱을 직접 올려 쓴다면 그 주소를 `server.toml`의 `allowed_origins`에 적으세요. 직접 적은 목록이 기본 목록을 대신하므로, 계속 필요한 다른 주소도 함께 적어야 합니다.
 
 ### 막아 둔 노트
 
-소유자는 노트를 막아서 소유자만 고칠 수 있게 할 수 있습니다. 소유자가 아닌 사람은 막아 둔 노트가 들어 있거나 아래에 있는 그룹의 이름을 바꾸거나 휴지통에 보낼 수도 없습니다. [서버의 저장소 열기](/ko/manual/remote-vaults/)를 보세요.
+소유자는 노트를 막아서 소유자만 고칠 수 있게 할 수 있습니다. 소유자가 아닌 사람은 막아 둔 노트가 들어 있는 그룹, 또는 하위 그룹에 막아 둔 노트가 있는 그룹의 이름을 바꾸거나 휴지통에 보낼 수도 없습니다. [서버의 저장소 열기](/ko/manual/remote-vaults/)를 보세요.
 
 ### 사람 초대하기
 

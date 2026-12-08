@@ -54,9 +54,9 @@ Turning remote access off ends every connection but keeps every edit. Devices th
 ## Good to know
 
 - Other websites cannot reach the port to probe it. The port answers web pages only from the Postapad app.
-- Devices that come in through Tailscale or through the relay do not share one allowance of tries. Each paired device has its own.
+- Devices that come in through Tailscale or through the relay do not share one allowance of tries. Each device has its own.
 - Invites are for editors or viewers. The desktop user stays the only owner.
 
 ## What goes over the network
 
-By default, nothing listens. Only after you turn it on does the app listen on one port, and only on this computer unless you chose otherwise. The port serves the server's public fingerprint and the encrypted session for members and invite holders. It serves no web page, no file list and no admin controls. Invites and members are managed inside the app, never over the network. The server's private key is kept in the app's data folder, outside your vault.
+By default, nothing listens. Only after you turn it on does the app listen on one port, and only on this computer unless you chose otherwise. The port serves the server's public fingerprint and the encrypted session for members and invite holders. It serves no web page, no file list and no admin controls. Invites and members are managed inside the app, never over the network. The server's private key is kept in the app's data folder, outside your vault. If you also turned on **Also reachable through paired devices' relay**, the app stays in your paired devices' relay rooms while it runs. The relay sees only encrypted bytes.

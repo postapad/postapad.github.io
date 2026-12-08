@@ -30,7 +30,7 @@ For a private setup, a Tailscale variant is included. Then only devices on your 
 
 ### Which websites can connect
 
-The server answers web pages only from the Postapad app: the desktop app and the hosted web app. Other websites cannot read `/v1/info` or open a connection, so they cannot probe your server. Phones and computers using Postapad are not affected, and members are not affected either, because their keys decide who gets in. If you serve your own copy of the web app, add its address to `allowed_origins` in `server.toml`. The list you write replaces the default one.
+The server answers web pages only from the Postapad app: the desktop app and the hosted web app. Other websites cannot read `/v1/info` or open a connection, so they cannot probe your server. Phones and computers using Postapad are not affected, and members are not affected either, because their keys decide who gets in. If you serve your own copy of the web app, list its address in `allowed_origins` in `server.toml`. The list you write replaces the default one, so include the other addresses you still need.
 
 ### Blocked notes
 

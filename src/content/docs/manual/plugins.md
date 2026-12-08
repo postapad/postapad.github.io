@@ -55,7 +55,7 @@ You see the list when you install, and you can review it later in **Settings > P
 
 | It can | What that means |
 | --- | --- |
-| Read the titles, tasks and labels of your notes | A summary of all your notes, and changes to it |
+| Read the titles, tasks and labels of all your notes | A summary of all your notes, and changes to it |
 | Read the full text of your notes | Marked sensitive |
 | Change tasks and labels in your notes | Small guarded edits that refuse to act on stale data. It cannot rewrite whole notes. |
 | Create new notes | Always in a new group |
@@ -65,7 +65,7 @@ You see the list when you install, and you can review it later in **Settings > P
 | Read the history record's latest entry and add anchor records | Used by plugins that anchor your tamper-evident history |
 | Connect to the websites listed | Marked sensitive. Takes effect after the app reloads. |
 
-If a plugin adds an exporter, it needs the permission to read the full text of your notes. Each time you export, Postapad asks which notes to give it, and it receives those notes and nothing else. Choose only notes you are willing to trust it with.
+If a plugin adds an exporter, it needs the permission to read the full text of your notes. Each time you export, Postapad asks which notes to give it for that export, and that export receives only those notes. Choose only notes you are willing to trust it with.
 
 A plugin can be allowed to connect only to the websites it lists, and Postapad checks each request itself. Requests carry no cookies or sign-ins.
 

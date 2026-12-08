@@ -43,7 +43,7 @@ Turn on **Tamper-evident history** in Settings if you want to be able to check l
 
 ### What the check says
 
-The check only says **No sign of tampering** when it also compared your history with something kept outside this device: a receipt you pasted, or the fingerprints saved in your connected GitHub repository. If it compared only against this device, it says **Consistent, but only checked against this device** and reminds you to copy a receipt and keep it elsewhere. Someone with full access to the device could have rewritten both. If nothing has been recorded yet, it says so instead of reporting a pass.
+The check only says **No sign of tampering** when it also compared your history with something kept outside this device: a receipt you pasted, or the fingerprints saved in your connected GitHub repository. If it compared only against this device, it says **Consistent, but only checked against this device** and reminds you to copy a receipt and keep it elsewhere. Someone with full access to the device could have rewritten the record and the snapshots together. If nothing has been recorded yet, it says so instead of reporting a pass.
 
 What the check looks for:
 
@@ -55,14 +55,12 @@ What the check looks for:
 - A receipt that names a record that is not here any more, because its file was deleted or never arrived.
 - A connected repository that could not be read, so the saved fingerprints were not compared. The check tells you this rather than ignoring it.
 
-Text you typed since the last snapshot is shown as changes since the last snapshot, which is normal and not tampering.
-
 What the check can and cannot prove, as the app says it too:
 
 - It shows whether the recorded history was edited, reordered or shortened after it was recorded, as far as a receipt or a copy kept elsewhere can tell.
 - It shows that the history is unchanged, not who wrote it. Snapshots that existed when you turned it on are marked as recorded late, and the record proves nothing about them before that moment.
 - The times come from this device's clock and prove nothing. Only the order of entries counts.
-- Without a receipt kept outside this device, someone with full access to the device could rewrite the whole record, or cut off its end, and the check would still pass. So copy a receipt now and then.
+- Without a receipt kept outside this device, someone with full access to the device could rewrite the whole record, or cut off its end, and a check against this device alone would find nothing wrong. So copy a receipt now and then.
 - It covers snapshots, not every keystroke. Text typed since the last snapshot is shown as changes since the last snapshot, not as tampering.
 
 Everything stays on the device unless you connect a Git backup. Nothing is sent anywhere by the check.

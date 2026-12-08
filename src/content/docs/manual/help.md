@@ -11,7 +11,7 @@ description: Fixes for common problems, and where to report a bug or ask a quest
 
 **A received share only partly arrived.** If storage was full, the share stays in **Received**. Free some space and press **Retry**. It stores only what is missing. Shares that never fully arrived are listed under **Unfinished transfers**, where you can discard them. See [Sharing notes and pairing devices](/manual/sharing/).
 
-**Pairing says the relay is busy or needs an access token.** Wait a minute and try again, or type the relay's token next to it in **Settings > Sharing**. See [Sharing notes and pairing devices](/manual/sharing/).
+**Pairing says the relay is busy or needs an access token.** Wait a minute and try again, or type the relay's token next to it in **Settings > Sharing** and press **Save token**. See [Sharing notes and pairing devices](/manual/sharing/).
 
 **A share file says it was locked for another device.** It was made for specific paired devices and opens only on those. The sender must make a new file, with a passphrase or for your device.
 
