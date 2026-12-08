@@ -29,6 +29,32 @@ Old snapshots thin out over time. All are kept for 7 days, then one a day for 90
 
 History stays on the device. It is not part of an export.
 
+### Who made a snapshot
+
+When you edit a note together with others (see [Editing a note together](/manual/live/)), the history shows who made each snapshot, in the same colour each person has while editing. You can show only one person's snapshots, and the changes view says who made them.
+
+### Tamper-evident history
+
+Turn on **Tamper-evident history** in Settings if you want to be able to check later that your history was not changed. From then on, every snapshot, restore and removal on this device is written to a chained record. Each entry is tied to the one before it, so an edit, a reordering or a missing piece shows up.
+
+- Choose **Notes > Verify history**, or open the History window of a note, to check one note (**Verify this note**) or everything (**Verify all history**).
+- **Copy receipt** copies a short fingerprint of the newest entry. Keep it somewhere outside this device, such as a message to yourself, an e-mail or a printout. Later, paste your receipts into **Check against receipts**, one per line, and the check also tells you whether the history was changed or cut off after each one.
+- With a connected [GitHub backup](/manual/git-backup/), the check also compares against the earlier fingerprints saved there. In a vault folder on the desktop app, it checks the record of every device.
+
+What the check can and cannot prove, as the app says it too:
+
+- It shows whether the recorded history was edited, reordered or shortened after it was recorded, as far as a receipt or a copy kept elsewhere can tell.
+- It shows that the history is unchanged, not who wrote it. Snapshots that existed when you turned it on are marked as recorded late, and the record proves nothing about them before that moment.
+- The times come from this device's clock and prove nothing. Only the order of entries counts.
+- Without a receipt kept outside this device, someone with full access to the device could rewrite the whole record, and the check would still pass. So copy a receipt now and then.
+- It covers snapshots, not every keystroke. Text typed since the last snapshot is shown as changes since the last snapshot, not as tampering.
+
+Everything stays on the device unless you connect a Git backup. Nothing is sent anywhere by the check.
+
+## Side panels
+
+Side panels, such as backlinks and the outline, have a menu in their header. Use it to move a panel up or down, to the left side, the right side or the bottom, to open it in its own window, or to close it. The lines between panels can be resized with the arrow keys as well as by dragging.
+
 ## Profiles (web app)
 
 In the web app, a profile is a separate set of notes on the same device. The **Profile menu** switches between profiles and creates a new one with **New profile…**. A profile never shows another profile's notes, search, board or windows.

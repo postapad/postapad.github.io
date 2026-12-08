@@ -15,6 +15,12 @@ Postapad can back up your notes to a GitHub repository. It is opt-in. Nothing is
 
 After that, press **Sync** when you want to back up. Postapad sends your changes, brings in changes made on another device, and merges both.
 
+## Skills and history
+
+Your edited AI skills travel with the backup, and sync carries them between your devices. If two devices changed the same skill, both versions are kept.
+
+If you turned on **Tamper-evident history** (see [Windows, history and profiles](/manual/windows/)), each sync also saves a small file with the newest history fingerprint in your repository. A later check can then compare your history against those dated copies.
+
 ## What to know
 
 - **GitHub can read the repository.** The backup is not end-to-end encrypted, so it is not private from GitHub.

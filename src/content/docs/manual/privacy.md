@@ -11,11 +11,21 @@ A few features do use the network. Each is opt-in, and each tells you where it c
 | --- | --- | --- |
 | [AI](/manual/ai/) | Only after you turn it on, add a provider and start a task | The providers you set up |
 | [Git backup](/manual/git-backup/) | Only after you connect a repository, when you press Sync | GitHub (`api.github.com`) |
+| AI web search | Only after you turn on **Let the AI search the web**, and you choose it for each message | Anthropic (with Claude), or the search server you set up |
+| [Sharing and pairing](/manual/sharing/) | Only after you add a relay and turn it on, when you pair, send, receive or edit together | The relay you added (a small server that only passes encrypted data) |
+| [A vault on a server](/manual/remote-vaults/) | Only after you join a server with an invite | The server you joined |
+| [Remote access](/manual/remote-access/) (desktop app) | Nothing listens until you turn it on. Then it listens on this computer, or where you choose | Your invited devices |
+| [Plugins](/manual/plugins/) | Never by themselves. A plugin can reach a website only if it lists it and you allowed it. The desktop app can also fetch a plugin from a link, after asking you | The websites you allowed |
 | Video players | Off by default. A YouTube or Vimeo link gets a placeholder, and the player loads only when you click it | YouTube (privacy-enhanced mode) or Vimeo |
 | Update check (desktop app) | When you choose Help > Check for updates, or at start if you turned that on in Settings (off by default) | GitHub Releases |
 | App content updates (desktop app) | When that same check finds a newer version and you press Download | `postapad.isaack.dev` |
 
 ## Good to know
+
+- **Sharing is end-to-end encrypted.** Notes you send to a paired device or edit together are encrypted on your device. A relay passes encrypted bytes and cannot read them. It can see roughly when devices connect and how much they send.
+- **A server you run or join** keeps the notes as plain files on that machine, so whoever runs it can read them. Devices sign in with their own keys, and a device checks the server's fingerprint.
+- **Plugins** run in a locked box with no network of their own and no access to your storage. They can do only what you approve.
+- **Reminders** are shown by the app on your device. Nothing is sent to a server.
 
 - **Link previews** are off by default and fetch nothing. They show the link text and the website's name.
 - **Links in notes** open outside the app, in your browser. Postapad does not fetch pages, titles, icons or images that a note points to.

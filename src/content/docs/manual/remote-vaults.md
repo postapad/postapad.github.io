@@ -1,0 +1,36 @@
+---
+title: Opening a vault on a server
+description: Connect to notes kept on a Postapad server that you or your team run.
+---
+
+Besides the notes on your own device, Postapad can open notes kept on a Postapad server that you or your team run. The notes live as plain Markdown files on that server. Your notes on this device stay as they are.
+
+You need three things from whoever runs the server: its **address**, an **invite code**, and the server's **fingerprint**. To set up a server yourself, see [Run your own server and relay](/manual/self-hosting/). To open the vault of a desktop computer at home, see [Remote access from the desktop app](/manual/remote-access/).
+
+## Connect
+
+1. Open the profile menu and choose **Connect to vault…**.
+2. Enter the **Server address**. Use the `https://` address of the server. Plain `http://` works only for a server on this computer.
+3. Compare the **fingerprint** the server shows with the one that came with your invite, then tick **I compared it and it is the same**. Or paste the fingerprint from your invite and let the app compare it for you. If they differ, stop. You are not talking to the server you were invited to.
+4. Enter the **Invite code** and a **Name of this device**. The server's member list shows that name.
+5. Press **Join**.
+
+The vault then shows up in the profile menu under **Vaults on your servers**. Choose it, then **Open**. **Back to my notes** takes you back to the notes on this device.
+
+To keep your notes private, the app only contacts a server it knew when the page loaded. After you join a new server, the app asks you to reload once. It saves what you have open first.
+
+## What you can do
+
+Each person has a role per vault. The owner can do everything, an editor can read and write, and a viewer can only read. If you can only read a vault, a message at the top says so.
+
+If the server cannot be reached, a bar tells you that editing is paused and that what you see may be out of date, and it keeps trying. Press **Try now** to try again at once.
+
+A code works once, and a server only accepts a new device that has one. A device is recognised by its own key, not by a password.
+
+## Forget a vault
+
+**Forget on this device…** removes the vault from this device only. Nothing is deleted on the server. If the server no longer knows your device, or you were removed, the app tells you, and you can ask for a new invite.
+
+## What goes over the network
+
+Nothing, until you join a server. After that, the app talks only to the servers you joined, over an encrypted connection. Each connection checks the server's key against the fingerprint saved when you joined, so a different server is refused. A server's operator can read the notes stored on it, because they live there as files.

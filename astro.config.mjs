@@ -87,6 +87,26 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Sharing and servers',
+          translations: { ko: '공유와 서버' },
+          items: [
+            item('manual/sharing', 'Sharing notes and pairing devices', '노트 공유와 기기 페어링'),
+            item('manual/live', 'Editing a note together', '함께 편집하기'),
+            item('manual/remote-vaults', 'Opening a vault on a server', '서버의 저장소 열기'),
+            item('manual/remote-access', 'Remote access from the desktop app', '데스크톱 앱의 원격 접속'),
+            item('manual/self-hosting', 'Run your own server and relay', '서버와 릴레이 직접 운영'),
+          ],
+        },
+        {
+          label: 'Plugins and import',
+          translations: { ko: '플러그인과 가져오기' },
+          items: [
+            item('manual/plugins', 'Plugins', '플러그인'),
+            item('manual/plugins-index', 'Plugin index', '플러그인 목록'),
+            item('manual/import-export', 'Importing and exporting notes', '노트 가져오기와 내보내기'),
+          ],
+        },
+        {
           label: 'Reference',
           translations: { ko: '참고' },
           items: [

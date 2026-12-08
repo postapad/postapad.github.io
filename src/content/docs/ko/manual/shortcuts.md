@@ -28,6 +28,7 @@ Postapad는 Windows와 Linux에서 **Ctrl**을 씁니다. Mac에서는 그 자�
 | 굵게 | <kbd>Ctrl+B</kbd> | <kbd>Cmd+B</kbd> |
 | 기울임 | <kbd>Ctrl+I</kbd> | <kbd>Cmd+I</kbd> |
 | 코드 | <kbd>Ctrl+E</kbd> | <kbd>Cmd+E</kbd> |
+| 노트 링크 | <kbd>Alt+K</kbd> | <kbd>Cmd+Shift+K</kbd> |
 | 취소선 | <kbd>Ctrl+Shift+X</kbd> | <kbd>Cmd+Shift+X</kbd> |
 | 인용 | <kbd>Ctrl+Shift+.</kbd> | <kbd>Cmd+Shift+.</kbd> |
 | 줄의 체크박스 체크 또는 해제 | <kbd>Ctrl+Enter</kbd> | <kbd>Cmd+Enter</kbd> |

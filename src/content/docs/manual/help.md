@@ -19,6 +19,8 @@ description: Fixes for common problems, and where to report a bug or ask a quest
 
 **Windows or macOS warns me when I open the desktop app.** The builds are not code-signed yet. The [install steps](/manual/desktop/) show how to continue.
 
+**The app does not finish starting, or a plugin misbehaves.** Choose **Help > Restart in safe mode**. Postapad starts with every plugin turned off, and **Restart normally** brings them back. If the app fails to finish starting twice in a row, it offers safe mode itself. See [Plugins](/manual/plugins/).
+
 **I can't type a shortcut with my input method.** Shortcuts pause while you are composing text, for example in Korean. Finish the word first.
 
 ## Look it up

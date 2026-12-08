@@ -1,0 +1,12 @@
+---
+title: Plugin index
+description: The plugins published by the Postapad project, with what each one asks to do.
+---
+
+import PluginIndex from '../../../components/PluginIndex.astro';
+
+These are the plugins the Postapad project publishes. Four of them, the cat, Kanban, Gantt and Stickies, also come built into the app, so you do not have to install them. They show up in your plugin list and you turn on the ones you want. For how plugins work, how to install one and what the permissions mean, see [Plugins](/manual/plugins/).
+
+<PluginIndex lang="en" />
+
+The list is made when this website is built. The app itself never fetches it. Each package is checked against its listed size and hash when you install it, and the install window shows exactly what the plugin asks to do before you allow anything. The sources are in the [plugins repository](https://github.com/postapad/plugins).

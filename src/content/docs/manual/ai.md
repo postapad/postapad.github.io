@@ -32,7 +32,23 @@ Long notes are read in full. If one is too long for a model, you are told. The e
 
 ## Skills
 
-Each task is a skill, which is a set of instructions the AI follows. Open **AI > AI skills...** to edit the built-in ones or add your own. Your edits stay on this device, and you can reset one to the built-in text.
+Each task is a skill, which is a set of instructions the AI follows. Open **AI > AI skills...** to edit the built-in ones or add your own. Your edits are saved inside your vault, so they travel with it, and you can reset one to the built-in text.
+
+Three skills are built in beyond the basic tasks: **Kanban from this note**, **Find dates** and **Review to tasks**. Skills you edit or add also travel with your Git backup and with the MCP server. A skill that a sync moved to the trash, or that you removed, is listed under **Removed skills**, where you can **Restore** it. [Plugins](/manual/plugins/) can bring their own skills too. They show with the plugin's name, and **Copy to my skills** makes a copy you can edit.
+
+## Searching the web
+
+AI can search the web, but only if you allow it. It is off until you turn on **Let the AI search the web** in Settings > AI, and then you choose it again for each message. A skill can allow it too with **May search the web when it runs**.
+
+- With Claude, the search runs on Anthropic's side. The searches are listed under the answer, but the app cannot show a search before it is made.
+- With other providers, you add the address of your own search server (SearXNG). The app sends the search words to that server only. It does not download web pages, only the short texts the server returns.
+- **Ask me before each search** shows the search words first, and you can change them or press **Stop searching**.
+
+Words from your message can end up in a search, so use it only for things you are happy to look up. A search is never started unless you turned this on.
+
+## Ideas (Dreaming)
+
+If you turn on **Let the AI suggest ideas for my notes (Dreaming)**, the **Ideas** tab can look through your notes when you press **Look for ideas**. It suggests small changes, such as a label, a link, a merge of duplicates or a move to a group. The notes it looks at are sent to your AI provider. Nothing changes until you accept an idea, and accepting one saves a restore point of the note first. You can leave groups out so they are never used.
 
 ## Suggestions change nothing until you accept them
 

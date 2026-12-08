@@ -1,0 +1,61 @@
+---
+// The list of published plugins, built from src/data/plugins-index.json at build time (see scripts/update-plugins-index.mjs).
+import index from '../data/plugins-index.json';
+
+interface Props { lang?: 'en' | 'ko' }
+const { lang = 'en' } = Astro.props;
+
+const permissionText: Record<string, { en: string; ko: string }> = {
+  'notes.read': { en: 'Read the titles, tasks and labels of your notes', ko: '모든 노트의 제목, 할 일, 라벨 읽기' },
+  'notes.read.text': { en: 'Read the full text of your notes', ko: '노트의 전체 내용 읽기' },
+  'items.write': { en: 'Change tasks and labels in your notes', ko: '노트의 할 일과 라벨 바꾸기' },
+  storage: { en: 'Keep its own data on this device', ko: '이 기기에 자체 데이터 보관' },
+  'editor.activity': { en: 'Know when you are typing and which note is open', ko: '입력 중인지, 어떤 노트가 열려 있는지 알기' },
+  ai: { en: 'Send requests to your AI provider', ko: 'AI 제공자에 요청 보내기' },
+  'notes.create': { en: 'Create new notes (always in a new group)', ko: '새 노트 만들기(항상 새 그룹에)' },
+  'ledger.head': { en: 'Read the latest history record entry', ko: '변조 감지 기록의 최신 항목 읽기' },
+  net: { en: 'Connect to listed websites', ko: '목록의 웹사이트에 연결하기' },
+};
+// Plugins that ship inside the app. They need no install.
+const bundled = new Set(['cat', 'kanban', 'gantt', 'stickies']);
+
+const t = (en: string, ko: string) => (lang === 'ko' ? ko : en);
+const plugins = [...index.plugins].sort((a, b) => a.id.localeCompare(b.id));
+const kb = (n: number) => `${Math.max(1, Math.round(n / 1024))} KB`;
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>{t('Plugin', '플러그인')}</th>
+      <th>{t('What it does', '하는 일')}</th>
+      <th>{t('It asks to', '요청하는 권한')}</th>
+      <th>{t('Network', '네트워크')}</th>
+      <th>{t('Package', '패키지')}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {plugins.map((p) => (
+      <tr>
+        <td>
+          <strong>{p.name[lang]}</strong>
+          <br />
+          <code>{p.id}</code>
+          {bundled.has(p.id) && <><br />{t('Built into the app', '앱에 내장')}</>}
+        </td>
+        <td>{p.description[lang]}</td>
+        <td>
+          {p.permissions.length === 0
+            ? t('Nothing', '없음')
+            : <ul>{p.permissions.map((perm) => <li>{permissionText[perm]?.[lang] ?? perm}</li>)}</ul>}
+        </td>
+        <td>{p.net.length === 0 ? t('None', '없음') : p.net.join(', ')}</td>
+        <td>
+          <code>{p.file}</code>
+          <br />
+          {t('Version', '버전')} {p.version} · {kb(p.size)}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,121 @@
+{
+  "indexVersion": 1,
+  "plugins": [
+    {
+      "id": "cat",
+      "version": "0.1.0",
+      "api": "1.0",
+      "publisher": "postapad",
+      "name": {
+        "en": "Cat",
+        "ko": "고양이"
+      },
+      "description": {
+        "en": "A little cat that lives in the strip under the note list. It naps, plays, eats and likes to be petted.",
+        "ko": "노트 목록 아래 띠에 사는 작은 고양이입니다. 낮잠도 자고, 놀고, 밥도 먹고, 쓰다듬어 주면 좋아해요."
+      },
+      "permissions": [
+        "storage",
+        "editor.activity"
+      ],
+      "net": [],
+      "file": "cat-0.1.0.postapad-plugin",
+      "size": 31066,
+      "sha256": "sha256-zPRiHhR9EqRmP4BWXFotmQRiWjEZavYEYvEw/a1Z2lI=",
+      "signed": false
+    },
+    {
+      "id": "gantt",
+      "version": "0.1.0",
+      "api": "1.0",
+      "publisher": "postapad",
+      "name": {
+        "en": "Gantt",
+        "ko": "간트"
+      },
+      "description": {
+        "en": "Timeline of notes and items with start and due dates; drag bars to reschedule",
+        "ko": "시작일과 마감일이 있는 노트와 항목을 타임라인으로 보고 끌어서 일정을 바꿉니다"
+      },
+      "permissions": [
+        "notes.read",
+        "items.write",
+        "storage"
+      ],
+      "net": [],
+      "file": "gantt-0.1.0.postapad-plugin",
+      "size": 13610,
+      "sha256": "sha256-Zh+HwAXgb6aMF04+195IEj8i5O02vk+je/AHTrPxCD4=",
+      "signed": false
+    },
+    {
+      "id": "hello-sample",
+      "version": "0.1.0",
+      "api": "1.0",
+      "publisher": "postapad",
+      "name": {
+        "en": "Hello sample",
+        "ko": "안녕 샘플"
+      },
+      "description": {
+        "en": "A minimal plugin that shows a greeting. Copy it to start your own.",
+        "ko": "인사말을 보여 주는 가장 작은 플러그인입니다. 복사해서 시작하세요."
+      },
+      "permissions": [],
+      "net": [],
+      "file": "hello-sample-0.1.0.postapad-plugin",
+      "size": 2868,
+      "sha256": "sha256-olE/iq146a/9psbaoAAtsmfWu9PaJM67s7c2/U4N2eU=",
+      "signed": false
+    },
+    {
+      "id": "kanban",
+      "version": "1.0.0",
+      "api": "1.0",
+      "publisher": "postapad",
+      "name": {
+        "en": "Kanban",
+        "ko": "칸반"
+      },
+      "description": {
+        "en": "Board of labels, checkboxes or a note key",
+        "ko": "라벨, 체크박스, 노트 속성으로 나누는 보드"
+      },
+      "permissions": [
+        "notes.read",
+        "items.write",
+        "storage"
+      ],
+      "net": [],
+      "file": "kanban-1.0.0.postapad-plugin",
+      "size": 18865,
+      "sha256": "sha256-7N2zfGh/UWflxqA4LKT2nTlrgog7/rGtq63ArfxWhAk=",
+      "signed": false
+    },
+    {
+      "id": "stickies",
+      "version": "0.1.0",
+      "api": "1.0",
+      "publisher": "postapad",
+      "name": {
+        "en": "Stickies",
+        "ko": "스티커 메모"
+      },
+      "description": {
+        "en": "Your pinned notes as a wall of colourful stickies, made for the phone.",
+        "ko": "고정한 노트를 색색의 스티커로 모아 보는 휴대폰용 화면입니다."
+      },
+      "permissions": [
+        "notes.read",
+        "notes.read.text",
+        "items.write",
+        "storage"
+      ],
+      "net": [],
+      "file": "stickies-0.1.0.postapad-plugin",
+      "size": 11308,
+      "sha256": "sha256-x+3ecInyDOYtPkye8MXknCO0nCTW2uZLa2ersaxXets=",
+      "signed": false
+    }
+  ]
+}

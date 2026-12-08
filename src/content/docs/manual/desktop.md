@@ -61,6 +61,12 @@ The log file contains no note text, titles, file names or folder paths.
 
 A file inside your vault opens that note. A file from anywhere else is offered as a new note in your vault. The original file is never changed.
 
+## Other things the desktop app does
+
+- **Remote access.** You can let your other devices open the vault you have open. It is off until you turn it on in **Settings > Remote access**. See [Remote access from the desktop app](/manual/remote-access/).
+- **Pairing with a QR code.** The app can use your camera to scan a pairing code. It asks only when you scan, never records, and never uses the microphone. See [Sharing notes and pairing devices](/manual/sharing/).
+- **Safe mode.** Start the app with `--safe-mode` on the command line to keep every plugin off until you choose **Restart normally**. See [Plugins](/manual/plugins/).
+
 ## Updates
 
 The app only looks for updates when you ask it to (**Help > Check for updates**) or when you turn that on in Settings. A check contacts GitHub (for a new installer) and `postapad.isaack.dev` (for new app content), and nothing else.

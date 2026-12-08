@@ -24,7 +24,9 @@ A browser can clear its storage without asking. Export a `.zip` now and then, or
 
 ## Import
 
-Use **File > Import notes (.md, .txt)**, or drop `.md` and `.txt` files on the sidebar. Each file becomes a note, and the original file name is kept as its source.
+To bring notes over from Obsidian, Notion, Evernote, Google Keep, a folder of Markdown files or Flagmark, see [Importing and exporting notes](/manual/import-export/). To send notes to someone else, see [Sharing notes and pairing devices](/manual/sharing/).
+
+To import plain Markdown files, use **File > Import notes (.md, .txt)**, or drop `.md` and `.txt` files on the sidebar. Each file becomes a note, and the original file name is kept as its source.
 
 Import never overwrites a note. If a file has the same id as a note you already have, you choose to keep both or skip it. Files that are not valid UTF-8 are refused.
 

@@ -28,6 +28,7 @@ A browser tab keeps <kbd>Ctrl+N</kbd> for a new window, so the app uses <kbd>Alt
 | Bold | <kbd>Ctrl+B</kbd> | <kbd>Cmd+B</kbd> |
 | Italic | <kbd>Ctrl+I</kbd> | <kbd>Cmd+I</kbd> |
 | Code | <kbd>Ctrl+E</kbd> | <kbd>Cmd+E</kbd> |
+| Link to note | <kbd>Alt+K</kbd> | <kbd>Cmd+Shift+K</kbd> |
 | Strikethrough | <kbd>Ctrl+Shift+X</kbd> | <kbd>Cmd+Shift+X</kbd> |
 | Quote | <kbd>Ctrl+Shift+.</kbd> | <kbd>Cmd+Shift+.</kbd> |
 | Tick or untick a checkbox on the line | <kbd>Ctrl+Enter</kbd> | <kbd>Cmd+Enter</kbd> |
