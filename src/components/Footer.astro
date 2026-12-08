@@ -16,6 +16,7 @@ const koPath = is404 ? '/ko/' : isKo ? path : `/ko${path === '/' ? '/' : path}`;
   <p>
     <span>{t(locale, 'footerOpenSource')} ({t(locale, 'licence')})</span>
     <span>{t(locale, 'footerNoTracking')}</span>
+    <span>{t(locale, 'footerMadeBy')}</span>
     <a href={REPO_URL}>{t(locale, 'footerGithub')}</a>
     <nav aria-label={t(locale, 'langNav')}>
       <a href={enPath} lang="en" aria-current={!is404 && !isKo ? 'true' : undefined}>English</a>
