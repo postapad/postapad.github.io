@@ -36,7 +36,7 @@ Each task is a skill, which is a set of instructions the AI follows. Open **AI >
 
 ## Suggestions change nothing until you accept them
 
-A suggestion appears in the note. Press **Alt+Enter** to accept it, or **Esc** to leave it out. One undo takes an accepted suggestion back.
+A suggestion appears in the note. Press <kbd>Alt+Enter</kbd> to accept it, or <kbd>Esc</kbd> to leave it out. One undo takes an accepted suggestion back.
 
 ## Titles
 

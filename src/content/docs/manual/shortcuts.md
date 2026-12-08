@@ -5,7 +5,7 @@ description: The keyboard shortcuts in Postapad, with the Windows, Linux and Mac
 
 Postapad uses **Ctrl** on Windows and Linux. On a Mac, use **Cmd** (the key next to Option) in its place. The tables show both.
 
-Press **?** (when you are not typing) or **Ctrl+/** (**Cmd+/** on a Mac) to open the full list inside the app.
+Press <kbd>?</kbd> (when you are not typing) or <kbd>Ctrl+/</kbd> (<kbd>Cmd+/</kbd> on a Mac) to open the full list inside the app.
 
 ## Files and notes
 
@@ -17,7 +17,7 @@ Press **?** (when you are not typing) or **Ctrl+/** (**Cmd+/** on a Mac) to open
 | Move the selected note to the trash | <kbd>Delete</kbd> (in the note list) | <kbd>Delete</kbd> (in the note list) |
 | Print | <kbd>Ctrl+P</kbd> | <kbd>Cmd+P</kbd> |
 
-A browser tab keeps Ctrl+N for a new window, so the app uses Alt+N there.
+A browser tab keeps <kbd>Ctrl+N</kbd> for a new window, so the app uses <kbd>Alt+N</kbd> there.
 
 ## Editing
 
@@ -57,7 +57,7 @@ A browser tab keeps Ctrl+N for a new window, so the app uses Alt+N there.
 | Zoom out | <kbd>Ctrl+-</kbd> | <kbd>Cmd+-</kbd> |
 | Reset zoom | <kbd>Ctrl+0</kbd> | <kbd>Cmd+0</kbd> |
 
-On the board, Ctrl+0 resets the board's zoom instead.
+On the board, <kbd>Ctrl+0</kbd> resets the board's zoom instead.
 
 ## Board
 
@@ -68,7 +68,7 @@ On the board, Ctrl+0 resets the board's zoom instead.
 | Ungroup | <kbd>Ctrl+Alt+Shift+G</kbd> | <kbd>Cmd+Option+Shift+G</kbd> |
 | Back to the board | <kbd>Ctrl+Alt+B</kbd> | <kbd>Cmd+Option+B</kbd> |
 
-Move a sticker with the arrow keys (Shift for bigger steps). Alt+arrow keys resize it.
+Move a sticker with the arrow keys (Shift for bigger steps). <kbd>Alt+arrow</kbd> keys resize it.
 
 ## AI suggestions
 

@@ -39,4 +39,10 @@ const koPath = is404 ? '/ko/' : isKo ? path : `/ko${path === '/' ? '/' : path}`;
   .site-footer nav { display: flex; gap: 0.75rem; margin-inline-start: auto; }
   .site-footer a { color: var(--sl-color-gray-2); text-underline-offset: 0.18em; }
   .site-footer a[aria-current='true'] { font-weight: 600; color: var(--sl-color-white); }
+  /* Phones: the footer links are real tap targets (44px), with room between the rows. */
+  @media (max-width: 49.999rem) {
+    .site-footer p { row-gap: 0.5rem; }
+    .site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.25rem; }
+    .site-footer nav { margin-inline-start: 0; gap: 0.5rem; }
+  }
 </style>

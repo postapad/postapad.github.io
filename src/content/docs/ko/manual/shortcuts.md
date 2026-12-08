@@ -5,7 +5,7 @@ description: Postapad의 단축키를 Windows, Linux, Mac 키와 함께 정리�
 
 Postapad는 Windows와 Linux에서 **Ctrl**을 씁니다. Mac에서는 그 자리에 **Cmd**(Option 옆의 키)를 쓰세요. 표에 둘 다 나와 있습니다.
 
-입력 중이 아닐 때 <strong>?</strong>를 누르거나 **Ctrl+/**(Mac은 **Cmd+/**)를 누르면 앱 안에서 전체 목록을 볼 수 있습니다.
+입력 중이 아닐 때 <kbd>?</kbd>를 누르거나 <kbd>Ctrl+/</kbd>(Mac은 <kbd>Cmd+/</kbd>)를 누르면 앱 안에서 전체 목록을 볼 수 있습니다.
 
 ## 파일과 노트
 
@@ -17,7 +17,7 @@ Postapad는 Windows와 Linux에서 **Ctrl**을 씁니다. Mac에서는 그 자�
 | 선택한 노트를 휴지통으로 이동 | <kbd>Delete</kbd> (노트 목록에서) | <kbd>Delete</kbd> (노트 목록에서) |
 | 인쇄 | <kbd>Ctrl+P</kbd> | <kbd>Cmd+P</kbd> |
 
-브라우저 탭에서는 Ctrl+N이 새 창에 쓰이므로 앱은 Alt+N을 씁니다.
+브라우저 탭에서는 <kbd>Ctrl+N</kbd>이 새 창에 쓰이므로 앱은 <kbd>Alt+N</kbd>을 씁니다.
 
 ## 편집
 
@@ -57,7 +57,7 @@ Postapad는 Windows와 Linux에서 **Ctrl**을 씁니다. Mac에서는 그 자�
 | 축소 | <kbd>Ctrl+-</kbd> | <kbd>Cmd+-</kbd> |
 | 확대/축소 초기화 | <kbd>Ctrl+0</kbd> | <kbd>Cmd+0</kbd> |
 
-보드에서는 Ctrl+0이 대신 보드의 확대·축소를 초기화합니다.
+보드에서는 <kbd>Ctrl+0</kbd>이 대신 보드의 확대·축소를 초기화합니다.
 
 ## 보드
 
@@ -68,7 +68,7 @@ Postapad는 Windows와 Linux에서 **Ctrl**을 씁니다. Mac에서는 그 자�
 | 묶음 풀기 | <kbd>Ctrl+Alt+Shift+G</kbd> | <kbd>Cmd+Option+Shift+G</kbd> |
 | 보드로 돌아가기 | <kbd>Ctrl+Alt+B</kbd> | <kbd>Cmd+Option+B</kbd> |
 
-스티커는 화살표 키로 옮기고(Shift를 누르면 더 크게), Alt+화살표 키로 크기를 바꿉니다.
+스티커는 화살표 키로 옮기고(Shift를 누르면 더 크게), <kbd>Alt+화살표</kbd> 키로 크기를 바꿉니다.
 
 ## AI 제안
 
