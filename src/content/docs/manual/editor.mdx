@@ -15,7 +15,7 @@ Pick a view with the buttons above the editor, from **View**, or in **Settings >
 
 - **Markdown** shows the plain text, marks and all.
 - **Formatted** shows headings, bold, lists, quotes and code blocks the way they will look. The Markdown marks appear only on the line where your cursor is.
-- **WYSIWYG** hides the marks wherever the cursor is. Table cells can be edited right in place.
+- **Rich text** hides the marks everywhere, even where the cursor is. Table cells can be edited right in place.
 
 ## Formatting
 
@@ -24,13 +24,27 @@ Use the **Format** menu or the toolbar: bold, italic, strikethrough, inline code
 - **Lists** continue when you press Enter.
 - **Tab** indents a list item. To leave the editor with the keyboard, press Esc, then Tab.
 - **Checklist** boxes can be clicked.
-- In the WYSIWYG view, typing at the end of bold text keeps it bold, and Backspace at the start of a heading or list item removes just that formatting.
+- In the Rich text view, typing at the end of bold text keeps it bold, and Backspace at the start of a heading or list item removes just that formatting.
 
 ## Code
 
 Put code in a fenced block and add a language after the opening fence, such as `js` or `python`. It is colored in every view. The colors cover JavaScript, TypeScript, Python, JSON, CSS, HTML, Markdown, Rust, shell, SQL, YAML, Java, C and C++.
 
 For a note that is only code, choose **Notes > Code note**. The whole note then shows as plain monospace text: no Markdown is drawn, Enter does not continue lists, and nothing in the text changes. Choose it again to turn it off. In a code note, <kbd>Tab</kbd> indents whole lines.
+
+## Find and replace
+
+Press <kbd>Ctrl+F</kbd> (<kbd>Cmd+F</kbd> on a Mac), or choose **Edit > Find in note**, to search the open note. The bar that opens can also replace one match or all of them, match case, match whole words, or search with a regular expression.
+
+To search every note instead, choose **Edit > Search all notes** or press <kbd>Ctrl+Shift+F</kbd> (<kbd>Cmd+Shift+F</kbd> on a Mac). See [Search](/manual/search/).
+
+## A note split by heading
+
+**Notes > Show this note split by heading** shows the open note in parts, one for each heading. Choose the heading level to split at. **Merged** puts the parts back together as one text. It is a view only: the note itself is not changed.
+
+## Frontmatter
+
+Every note file starts with a short block of fields, called frontmatter: its id, title, dates and so on. It is hidden in the editor, and you change those fields in the **Properties** panel. To see and edit the block as text, turn on **View > Show frontmatter in editor**.
 
 ## Korean and other IME input
 

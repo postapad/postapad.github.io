@@ -46,6 +46,8 @@ Postapad는 Windows와 Linux에서 **Ctrl**을 씁니다. Mac에서는 그 자�
 | 동작 | Win / Linux | Mac |
 | --- | --- | --- |
 | 명령 팔레트 | <kbd>Ctrl+K</kbd> | <kbd>Cmd+K</kbd> |
+| 노트에서 찾기 | <kbd>Ctrl+F</kbd> | <kbd>Cmd+F</kbd> |
+| 모든 노트에서 검색 | <kbd>Ctrl+Shift+F</kbd> | <kbd>Cmd+Shift+F</kbd> |
 | 사이드바 표시 또는 숨기기 | <kbd>Ctrl+&#92;</kbd> | <kbd>Cmd+&#92;</kbd> |
 | 단축키 목록 | <kbd>?</kbd> 또는 <kbd>Ctrl+/</kbd> | <kbd>?</kbd> 또는 <kbd>Cmd+/</kbd> |
 | 설정 | <kbd>Ctrl+,</kbd> | <kbd>Cmd+,</kbd> |

@@ -25,8 +25,9 @@ The **AI** menu has tasks you can run on the open note:
 - **Find links to other notes with AI**
 - **Suggest a title with AI**
 - **Prepare this note for Beamer slides with AI**
+- **Polish and check the selection with AI**: fixes spelling, grammar and awkward wording in the selected text, then a second pass checks that the meaning, facts, names and numbers stayed the same before you see the result.
 
-The AI panel shows your tasks. It can sit under the editor, in the right sidebar, or in a window of its own for a second screen. Choose where from the AI menu.
+The AI panel shows your tasks. It can sit under the editor, in the right sidebar, or in a window of its own for a second screen. Choose where from the AI menu. **AI > Cancel all AI tasks** stops whatever is still running, and **Remove finished AI tasks** clears the list.
 
 Long notes are read in full. If one is too long for a model, you are told. The end is not quietly dropped.
 

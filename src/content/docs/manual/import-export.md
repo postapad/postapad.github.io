@@ -40,6 +40,18 @@ Plugins that read other formats can show up in the same menu. See [Plugins](/man
 
 The other export commands are unchanged: **Export note (.md)**, **Export all notes (.zip)** and **Export as Beamer (.tex)**. See [Where your notes live](/manual/your-notes/).
 
+**File > Export with embedded notes written out (.md)** saves the open note as one Markdown file, with each embedded note written out in its place instead of left as a link.
+
+## Print a note
+
+**File > Print…** (<kbd>Ctrl+P</kbd>, <kbd>Cmd+P</kbd> on a Mac) prints the open note. To get a PDF, choose to save as PDF in the print window. Choose what happens to the notes it links to or embeds:
+
+- **This note only**: embedded notes stay as links.
+- **Linked notes after this note**: the notes it links to or embeds follow it, each with its title. You can start each one on a new page.
+- **As one document**: embedded notes are written out in place.
+
+You can also choose whether to print the note title as a heading and the date.
+
 ## Share notes with another Postapad
 
 To hand notes to another person or device, use **File > Share notes…**. It keeps attachments and labels together and can encrypt the file. See [Sharing notes and pairing devices](/manual/sharing/).

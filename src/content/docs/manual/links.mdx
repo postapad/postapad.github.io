@@ -15,7 +15,15 @@ Links are what turn a pile of notes into something you can walk through. A link 
 - Or use the **Link to note** button, **Insert** menu, or press <kbd>Alt+K</kbd> (<kbd>Cmd+Shift+K</kbd> on a Mac). If you selected some words first, they become the text of the link.
 - Drag a note from the sidebar into the editor to drop a link at that spot. One Undo takes it back.
 
-In the Formatted and WYSIWYG views a link looks like a small chip. A plain click only puts the caret in it, so you can still edit the text. Double-click the chip to open the linked note, or click it once and press the **Open** button next to it. In the Markdown view, <kbd>Ctrl+click</kbd> (<kbd>Cmd+click</kbd> on a Mac) opens it.
+In the Formatted and Rich text views a link looks like a small chip. A plain click only puts the caret in it, so you can still edit the text. Double-click the chip to open the linked note, or click it once and press the **Open** button next to it. In the Markdown view, <kbd>Ctrl+click</kbd> (<kbd>Cmd+click</kbd> on a Mac) opens it.
+
+### Title links and ID links
+
+A link you insert with the picker points at the note's id, so it keeps working when the note is renamed. A link you type by hand as `[[Title]]` finds its note by the title instead. **Insert > Convert title link to ID link** turns the title link at the cursor into an ID link, and **Convert all title links in this note to ID links** does the whole note. If several notes share the title, you pick the right one. A title that names no note is left as it is. Each conversion is one Undo.
+
+### Quote a passage
+
+Select some text and choose **Insert > Quote selection in a new note**. A new note opens with the quote and a link back to the note it came from, and the cursor waits below it for your comment. The original note is not changed.
 
 ## Links to notes that don't exist yet
 

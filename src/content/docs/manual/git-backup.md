@@ -15,6 +15,24 @@ Postapad can back up your notes to a GitHub repository. It is opt-in. Nothing is
 
 After that, press **Sync** when you want to back up. Postapad sends your changes, brings in changes made on another device, and merges both.
 
+## Sync report and conflicts
+
+**Notes > Sync report and conflicts...** shows what the last sync in this window did: what was merged automatically, what was kept from which side, and which files were too large for git. When a sync finds conflicts, a message says so and offers **View report**.
+
+A conflict means the same note was changed on two devices. Nothing is lost. The other device's version stays in the original note, and your version is kept as a note whose title starts with **Conflict:**. Press **Compare and resolve…** in the bar above that note, or **Resolve…** in the report. The two versions are shown line by line, and you choose:
+
+- **Keep both (default)**: your copy stays, its title ending in "(local copy)".
+- **Keep local** or **Keep remote**.
+- **Use the merged result**: for each changed part pick **Local**, **Remote** or **Both**. You can edit the result before you save it.
+
+The Conflict note you don't keep goes to the Trash. The next Sync pushes the result.
+
+## Repository history
+
+**Notes > Repository history of note...** lists the commits that changed the open note. Pick one to see what changed, and **Restore this version** to bring that text back. The text it replaces is kept as a snapshot in the note's history, and the next Sync pushes the restored version. Changes from before you connected the repository are in the note's own [history](/manual/windows/).
+
+**Notes > Restore a note from the repository...** lists notes that were recently deleted from the repository. **Restore as a new note** brings one back, and the next Sync pushes it.
+
 ## Skills and history
 
 Your edited AI skills travel with the backup, and sync carries them between your devices. If two devices changed the same skill, both versions are kept.

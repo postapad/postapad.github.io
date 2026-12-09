@@ -27,6 +27,8 @@ description: Fixes for common problems, and where to report a bug or ask a quest
 
 **The app does not finish starting, or a plugin misbehaves.** Choose **Help > Restart in safe mode**. Postapad starts with every plugin turned off, and **Restart normally** brings them back. If the app fails to finish starting twice in a row, it offers safe mode itself. See [Plugins](/manual/plugins/).
 
+**The app looks stuck or out of date.** Choose **Reload app** in the command palette. It saves first, and does not reload if a save fails.
+
 **I can't type a shortcut with my input method.** Shortcuts pause while you are composing text, for example in Korean. Finish the word first.
 
 ## Look it up
@@ -38,7 +40,8 @@ description: Fixes for common problems, and where to report a bug or ask a quest
 
 Postapad is open source, and feedback is welcome.
 
-- In the app, open **Help > About Postapad…** and choose **Report a problem**.
+- In the app, choose **Help > Report a bug…** or **Help > Request a feature…**. It opens a form on GitHub in your browser, with your version, app type, system, language, style and screen size already filled in. Nothing is sent until you submit it there.
+- **Help > About Postapad…** also has **Report a problem**.
 - Or open an issue on [GitHub](https://github.com/postapad/postapad/issues).
 
 Please say which version you use, and whether it is the web app or the desktop app. Don't paste private notes into an issue, since issues are public.

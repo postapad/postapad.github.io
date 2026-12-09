@@ -16,6 +16,16 @@ Other things in the **Window** menu:
 - **Reopen windows from last time** brings your note windows back where they were after a restart.
 - **Take over editing** lets you edit a note here when another window is editing it.
 
+## The sidebar in its own window
+
+On a large screen you can give the sidebar a window of its own. Choose **Window > Open sidebar in its own window**, or press the button in the sidebar's header next to **New note**. The main window then keeps just the editor, and a note you pick in the sidebar window opens there.
+
+To bring the sidebar home, close its window, press **Attach back** in it, or choose **Window > Put the sidebar back in this window**. If the main window is closed or reloading, the sidebar window waits, and notes you pick open once the main window is back.
+
+**Window > Open groups in their own window** moves only the group tree out of the sidebar. **Put groups back in the sidebar** returns it.
+
+These windows are not offered on phones or in a narrow window. In a browser, allow pop-ups for the site if nothing opens.
+
 ## Note history
 
 Postapad can keep earlier versions of a note on this device. Turn it on for every note in Settings, or for one note with **Notes > Note history**.
@@ -68,6 +78,8 @@ Everything stays on the device unless you connect a Git backup. Nothing is sent 
 ## Side panels
 
 Side panels, such as backlinks and the outline, have a menu in their header. Use it to move a panel up or down, to the left side, the right side or the bottom, to open it in its own window, or to close it. The lines between panels can be resized with the arrow keys as well as by dragging.
+
+The **Panes** menu has the same moves for every panel. **Panes > Reset the panel layout** puts every panel back where it started.
 
 ## Profiles (web app)
 

@@ -46,6 +46,8 @@ A browser tab keeps <kbd>Ctrl+N</kbd> for a new window, so the app uses <kbd>Alt
 | Action | Win / Linux | Mac |
 | --- | --- | --- |
 | Command palette | <kbd>Ctrl+K</kbd> | <kbd>Cmd+K</kbd> |
+| Find in note | <kbd>Ctrl+F</kbd> | <kbd>Cmd+F</kbd> |
+| Search all notes | <kbd>Ctrl+Shift+F</kbd> | <kbd>Cmd+Shift+F</kbd> |
 | Show or hide the sidebar | <kbd>Ctrl+&#92;</kbd> | <kbd>Cmd+&#92;</kbd> |
 | Keyboard shortcut list | <kbd>?</kbd> or <kbd>Ctrl+/</kbd> | <kbd>?</kbd> or <kbd>Cmd+/</kbd> |
 | Settings | <kbd>Ctrl+,</kbd> | <kbd>Cmd+,</kbd> |
